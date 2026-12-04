@@ -1,0 +1,227 @@
+name: Daily CBR Data Snapshot (Hub)
+
+on:
+  schedule:
+    # Ежедневно в 06:15 UTC (09:15 МСК) — ДО первого курьера справочника (ПИФ 42 6 UTC).
+    # Хаб скачивает первым, создаёт свежий кэш тетради (23 часа),
+    # все последующие курьеры репозиториев берут этот кэш.
+    - cron: '15 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN_HUB }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install Kaggle CLI (>= 1.8.0)
+        run: |
+          pip install -q --upgrade kaggle
+          kaggle --version
+          python - <<'EOF'
+          import re, subprocess
+          out = subprocess.check_output(["kaggle", "--version"], text=True).strip()
+          m = re.search(r"(\d+)\.(\d+)", out)
+          assert m and tuple(map(int, m.groups())) >= (1, 8), \
+              f"нужен kaggle CLI >= 1.8.0, получен: {out}"
+          print("OK: kaggle CLI поддерживает API-токены")
+          EOF
+
+      - name: Download latest kernel output (all catalogs)
+        run: |
+          mkdir -p ./kaggle_output
+          kaggle kernels output eavprog/cbr-unified-fetcher -p ./kaggle_output || true
+          echo "=== Содержимое ./kaggle_output ==="
+          find ./kaggle_output -maxdepth 4 -type f
+
+      - name: Discover catalogs and copy .gz files into data/
+        id: copy
+        run: |
+          set +e
+          SRC_ROOT="./kaggle_output/output"
+
+          if [ ! -d "$SRC_ROOT" ]; then
+            echo "::error::Каталог $SRC_ROOT не найден — тетрадь не отработала"
+            echo "ANY_OK=false" >> "$GITHUB_ENV"
+            exit 1
+          fi
+
+          mkdir -p data
+
+          TOTAL=0
+          COPIED=0
+          SKIPPED_SAME=0
+          SKIPPED_MISSING=0
+
+          echo "## 📦 Найденные каталоги и файлы" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          for dir in "$SRC_ROOT"/*/; do
+            [ -d "$dir" ] || continue
+            slug=$(basename "$dir")
+            TOTAL=$((TOTAL+1))
+
+            data_file="$dir/${slug}.json.gz"
+            meta_file="$dir/${slug}_meta.json.gz"
+
+            echo "### Каталог \`$slug\`" >> "$GITHUB_STEP_SUMMARY"
+
+            missing=0
+            [ ! -f "$data_file" ] && echo "⚠️ отсутствует \`${slug}.json.gz\`" >> "$GITHUB_STEP_SUMMARY" && missing=$((missing+1))
+            [ ! -f "$meta_file" ] && echo "⚠️ отсутствует \`${slug}_meta.json.gz\`" >> "$GITHUB_STEP_SUMMARY" && missing=$((missing+1))
+
+            if [ "$missing" -gt 0 ]; then
+              SKIPPED_MISSING=$((SKIPPED_MISSING+1))
+              echo "**пропущен** (нет обязательных .gz)" >> "$GITHUB_STEP_SUMMARY"
+              echo "" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+
+            mkdir -p "data/$slug"
+            staged_in_cat=0
+
+            for src in "$data_file" "$meta_file"; do
+              fname=$(basename "$src")
+              dst="data/$slug/$fname"
+
+              if [ -f "$dst" ]; then
+                # Сравниваем РАСПАКОВАННОЕ содержимое:
+                # gzip по умолчанию пишет mtime в заголовок, байты архива
+                # меняются каждый прогон даже при идентичных данных.
+                old_sha=$(gzip -dc "$dst" 2>/dev/null | sha256sum | cut -d' ' -f1)
+                new_sha=$(gzip -dc "$src" 2>/dev/null | sha256sum | cut -d' ' -f1)
+                if [ "$old_sha" = "$new_sha" ]; then
+                  echo "- \`$fname\`: без изменений (sha256 совпадает)" >> "$GITHUB_STEP_SUMMARY"
+                  SKIPPED_SAME=$((SKIPPED_SAME+1))
+                  continue
+                fi
+              fi
+
+              cp "$src" "$dst"
+              echo "- \`$fname\`: ✅ скопирован (обновлён)" >> "$GITHUB_STEP_SUMMARY"
+              COPIED=$((COPIED+1))
+              staged_in_cat=$((staged_in_cat+1))
+            done
+
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          echo "## 📊 Итоги копирования" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Всего каталогов: **$TOTAL**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Файлов скопировано (изменены): **$COPIED**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Файлов без изменений: **$SKIPPED_SAME**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Пропущено каталогов (нет .gz): **$SKIPPED_MISSING**" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$TOTAL" -eq 0 ]; then
+            echo "::error::Не найдено ни одного каталога в $SRC_ROOT"
+            echo "ANY_OK=false" >> "$GITHUB_ENV"
+            exit 1
+          fi
+
+          echo "TOTAL=$TOTAL" >> "$GITHUB_ENV"
+          echo "COPIED=$COPIED" >> "$GITHUB_ENV"
+          echo "ANY_OK=true" >> "$GITHUB_ENV"
+
+      - name: Validate metadata per catalog
+        id: meta
+        if: env.ANY_OK == 'true'
+        run: |
+          python - <<'PY'
+          import gzip, json, os, glob, sys
+          from pathlib import Path
+
+          summary_lines = ["## 🔍 Валидация метаданных", ""]
+          ok_catalogs = []
+          bad_catalogs = []
+
+          for meta_path in sorted(glob.glob("data/*/*_meta.json.gz")):
+              slug = Path(meta_path).parent.name
+              try:
+                  with gzip.open(meta_path, "rt", encoding="utf-8") as f:
+                      m = json.load(f)
+
+                  records = m.get("records_count")
+                  if not isinstance(records, int) or records <= 0:
+                      raise ValueError(f"records_count={records!r}")
+
+                  classifier = m.get("classifier")
+                  # classifier должен совпадать со slug каталога
+                  if classifier != slug:
+                      raise ValueError(f"classifier={classifier!r}, ожидался {slug!r}")
+
+                  date = m.get("actualization_date")
+                  if not date or date == "Не указана":
+                      raise ValueError(f"actualization_date={date!r}")
+
+                  cols = m.get("columns")
+                  if not isinstance(cols, list) or len(cols) == 0:
+                      raise ValueError(f"columns: пустой или не список")
+
+                  ok_catalogs.append(slug)
+                  summary_lines.append(
+                      f"- ✅ `{slug}`: {records} записей, дата {date}, {len(cols)} колонок"
+                  )
+              except Exception as e:
+                  bad_catalogs.append(slug)
+                  summary_lines.append(f"- ❌ `{slug}`: {e}")
+
+          summary_lines.append("")
+          summary_lines.append(f"Прошли валидацию: **{len(ok_catalogs)}**")
+          summary_lines.append(f"Провалили: **{len(bad_catalogs)}**")
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write("\n".join(summary_lines) + "\n")
+
+          # Откатываем staging для проваливших каталогов — их изменения не пойдут в коммит.
+          # (git add ещё не делали, но на всякий случай сбросим.)
+          for slug in bad_catalogs:
+              os.system(f"git reset HEAD -- data/{slug}/ >/dev/null 2>&1")
+              os.system(f"git checkout -- data/{slug}/ >/dev/null 2>&1 || true")
+              # Если каталога раньше не было — удаляем свежескопированные файлы.
+              os.system(f"rm -rf data/{slug}")
+
+          if len(ok_catalogs) == 0:
+              print(f"::error::Все каталоги ({len(bad_catalogs)}) провалили валидацию")
+              sys.exit(1)
+
+          if bad_catalogs:
+              print(f"::warning::Провалили валидацию: {bad_catalogs} — их данные не обновлены")
+
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"META_OK=true\n")
+              env.write(f"META_OK_COUNT={len(ok_catalogs)}\n")
+              env.write(f"META_BAD_COUNT={len(bad_catalogs)}\n")
+          PY
+
+      - name: Commit and push changes
+        if: env.ANY_OK == 'true' && env.META_OK == 'true'
+        run: |
+          git config --local user.email "github-actions@github.com"
+          git config --local user.name "GitHub Actions"
+
+          git add data/
+
+          if git diff --cached --quiet; then
+            echo "✅ Изменений в данных нет — все справочники уже актуальны"
+            echo "📌 Если экшен не коммитит несколько дней подряд — это норма:"
+            echo "   байты .gz меняются от mtime, но sha256 распакованного содержимого совпадает."
+            exit 0
+          fi
+
+          # Собираем список обновлённых slug'ов из staging для сообщения коммита.
+          UPDATED=$(git diff --cached --name-only | awk -F'/' '{print $2}' | sort -u | tr '\n' ',' | sed 's/,$//')
+          DATE_TAG=$(date -u +%Y-%m-%d)
+
+          git commit -m "Auto-update: CBR data snapshot ${DATE_TAG} [${UPDATED}] [skip ci]"
+          git push
+          echo "✅ Запушены изменения каталогов: ${UPDATED}"
