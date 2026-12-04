@@ -7,6 +7,11 @@ on:
     # все последующие курьеры репозиториев берут этот кэш.
     - cron: '15 6 * * *'
   workflow_dispatch:
+    inputs:
+      force_publish:
+        description: 'Форсировать push (пустой коммит) даже без изменений данных — чтобы гарантированно опубликовать текущий снапшот на Pages'
+        type: boolean
+        default: false
 
 jobs:
   sync:
@@ -21,7 +26,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          fetch-depth: 1        # история не нужна; сравниваем только data/ в рабочем дереве.
+                                # Было 0 — клонирование 417k коммитов съедало ~6 мин прогона.
 
       - name: Install Kaggle CLI (>= 1.8.0)
         run: |
@@ -87,7 +93,6 @@ jobs:
             fi
 
             mkdir -p "data/$slug"
-            staged_in_cat=0
 
             for src in "$data_file" "$meta_file"; do
               fname=$(basename "$src")
@@ -109,7 +114,6 @@ jobs:
               cp "$src" "$dst"
               echo "- \`$fname\`: ✅ скопирован (обновлён)" >> "$GITHUB_STEP_SUMMARY"
               COPIED=$((COPIED+1))
-              staged_in_cat=$((staged_in_cat+1))
             done
 
             echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -155,7 +159,6 @@ jobs:
                       raise ValueError(f"records_count={records!r}")
 
                   classifier = m.get("classifier")
-                  # classifier должен совпадать со slug каталога
                   if classifier != slug:
                       raise ValueError(f"classifier={classifier!r}, ожидался {slug!r}")
 
@@ -165,7 +168,7 @@ jobs:
 
                   cols = m.get("columns")
                   if not isinstance(cols, list) or len(cols) == 0:
-                      raise ValueError(f"columns: пустой или не список")
+                      raise ValueError("columns: пустой или не список")
 
                   ok_catalogs.append(slug)
                   summary_lines.append(
@@ -182,12 +185,11 @@ jobs:
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
               s.write("\n".join(summary_lines) + "\n")
 
-          # Откатываем staging для проваливших каталогов — их изменения не пойдут в коммит.
-          # (git add ещё не делали, но на всякий случай сбросим.)
+          # Откатываем провалившие каталоги — их изменения не пойдут в коммит,
+          # прошлая хорошая копия в data/ остаётся нетронутой.
           for slug in bad_catalogs:
               os.system(f"git reset HEAD -- data/{slug}/ >/dev/null 2>&1")
               os.system(f"git checkout -- data/{slug}/ >/dev/null 2>&1 || true")
-              # Если каталога раньше не было — удаляем свежескопированные файлы.
               os.system(f"rm -rf data/{slug}")
 
           if len(ok_catalogs) == 0:
@@ -198,13 +200,16 @@ jobs:
               print(f"::warning::Провалили валидацию: {bad_catalogs} — их данные не обновлены")
 
           with open(os.environ["GITHUB_ENV"], "a") as env:
-              env.write(f"META_OK=true\n")
+              env.write("META_OK=true\n")
               env.write(f"META_OK_COUNT={len(ok_catalogs)}\n")
               env.write(f"META_BAD_COUNT={len(bad_catalogs)}\n")
           PY
 
       - name: Commit and push changes
+        id: commit
         if: env.ANY_OK == 'true' && env.META_OK == 'true'
+        env:
+          FORCE: ${{ github.event.inputs.force_publish }}
         run: |
           git config --local user.email "github-actions@github.com"
           git config --local user.name "GitHub Actions"
@@ -212,16 +217,95 @@ jobs:
           git add data/
 
           if git diff --cached --quiet; then
-            echo "✅ Изменений в данных нет — все справочники уже актуальны"
-            echo "📌 Если экшен не коммитит несколько дней подряд — это норма:"
-            echo "   байты .gz меняются от mtime, но sha256 распакованного содержимого совпадает."
+            if [ "$FORCE" = "true" ]; then
+              # Данных нет, но нужен push, чтобы гарантированно триггернуть публикацию Pages
+              # (в т.ч. когда прошлый push был со [skip ci] и в Actions-режиме не опубликовался).
+              git commit --allow-empty -m "chore: force Pages republish of CBR snapshot"
+              git push
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              echo "✅ Пустой коммит запушен — Pages принудительно переопубликует текущий снапшот"
+            else
+              echo "✅ Изменений в данных нет — коммит и push пропущены"
+              echo "📌 Норма: байты .gz меняются от mtime, но sha256 распакованного совпадает."
+              echo "   Чтобы форснуть публикацию без изменений — запусти dispatch с force_publish=true."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
 
-          # Собираем список обновлённых slug'ов из staging для сообщения коммита.
           UPDATED=$(git diff --cached --name-only | awk -F'/' '{print $2}' | sort -u | tr '\n' ',' | sed 's/,$//')
           DATE_TAG=$(date -u +%Y-%m-%d)
 
-          git commit -m "Auto-update: CBR data snapshot ${DATE_TAG} [${UPDATED}] [skip ci]"
+          # БЕЗ [skip ci]: в Actions-режиме Pages skip ci блокирует pages-build-deployment,
+          # и данные не опубликуются. У хаба нет иных push-триггерных workflow, кроме Pages.
+          git commit -m "Auto-update: CBR data snapshot ${DATE_TAG} [${UPDATED}]"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "✅ Запушены изменения каталогов: ${UPDATED}"
+
+      - name: Smoke test published URLs (non-blocking)
+        if: steps.commit.outputs.pushed == 'true'
+        run: |
+          set +e
+          BASE="https://prog815.github.io/data"
+          SLUGS="brokers kpk payment_acceptance invest_platforms"
+          MAX_TRIES=9
+          SLEEP=20
+
+          echo "## 🌐 Smoke test опубликованных URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          # Общий бюджет ретраев (не последовательно по каждому slug):
+          # на каждой итерации пробуем только ещё не подтверждённые URL.
+          declare -A DONE
+          for s in $SLUGS; do DONE[$s]=0; done
+          DONE[kpk_meta]=0
+
+          for i in $(seq 1 "$MAX_TRIES"); do
+            allok=1
+            for s in $SLUGS; do
+              [ "${DONE[$s]}" = "1" ] && continue
+              if curl -fsS "$BASE/$s/$s.json.gz" 2>/dev/null | gzip -t 2>/dev/null; then
+                DONE[$s]=1
+              else
+                allok=0
+              fi
+            done
+            if [ "${DONE[kpk_meta]}" != "1" ]; then
+              if curl -fsS "$BASE/kpk/kpk_meta.json.gz" 2>/dev/null | gzip -t 2>/dev/null; then
+                DONE[kpk_meta]=1
+              else
+                allok=0
+              fi
+            fi
+            [ "$allok" -eq 1 ] && break
+            sleep "$SLEEP"
+          done
+
+          fail=0
+          for s in $SLUGS; do
+            if [ "${DONE[$s]}" = "1" ]; then
+              len=$(curl -fsSI "$BASE/$s/$s.json.gz" 2>/dev/null | grep -i '^content-length' | tr -d '\r' | awk '{print $2}')
+              echo "- ✅ \`$s\` опубликован и валиден как gzip (content-length: ${len:-?})" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- ❌ \`$s\` НЕ опубликован за $((MAX_TRIES*SLEEP))s → $BASE/$s/$s.json.gz" >> "$GITHUB_STEP_SUMMARY"
+              fail=1
+            fi
+          done
+          if [ "${DONE[kpk_meta]}" = "1" ]; then
+            echo "- ✅ \`kpk_meta\` опубликован и валиден как gzip" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- ❌ \`kpk_meta\` НЕ опубликован → $BASE/kpk/kpk_meta.json.gz" >> "$GITHUB_STEP_SUMMARY"
+            fail=1
+          fi
+
+          if [ "$fail" -eq 0 ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "✅ Все проверенные URL опубликованы — хаб готов быть источником данных для справочников." >> "$GITHUB_STEP_SUMMARY"
+            echo "✅ Smoke test: все URL опубликованы."
+          else
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "⚠️ Часть URL не опубликовалась. Если Pages в режиме GitHub Actions — дождитесь завершения workflow pages-build-deployment и проверьте curl вручную. Если в режиме Deploy from a branch — убедитесь, что .nojekyll в корне и источником выбрана ветка main." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Smoke test: часть URL не опубликовалась — см. step summary."
+          fi
+          exit 0   # non-blocking: прогон остаётся зелёным, диагноз — в summary
