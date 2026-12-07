@@ -12,7 +12,7 @@ function createTable() {
     const headerRow = header.insertRow(0);
     
     // Заголовки с жирным шрифтом и отступами
-    const headers = ['Тикер', 'Название акции', 'Абсолютная цена (Дата: 2026-12-05)', 'Рублевая цена (Дата: 2026-11-23)'];
+    const headers = ['Тикер', 'Название акции', 'Абсолютная цена (Дата: 2026-12-06)', 'Рублевая цена (Дата: 2026-11-23)'];
     headers.forEach((text, index) => {
         const cell = headerRow.insertCell(index);
         cell.innerText = text;
