@@ -1,0 +1,511 @@
+name: Daily Fetcher Data Snapshot (Hub)
+
+on:
+  schedule:
+    # Ежедневно в 06:35 UTC (09:35 МСК).
+    # Специально после CBR-курьера (06:15 UTC), чтобы уменьшить шанс параллельных push в main.
+    - cron: '35 6 * * *'
+  workflow_dispatch:
+    inputs:
+      kernel_slugs:
+        description: 'Kaggle kernel slug(и) через пробел. По умолчанию: eavprog/ecb-mfi-fetcher'
+        required: false
+        type: string
+        default: 'eavprog/ecb-mfi-fetcher'
+      force_publish:
+        description: 'Форсировать push (пустой коммит) даже без изменений данных — чтобы гарантированно опубликовать текущий снапшот на Pages'
+        type: boolean
+        default: false
+
+concurrency:
+  group: update-data-daily-fetcher-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN_HUB }}
+      KERNEL_SLUGS_INPUT: ${{ github.event.inputs.kernel_slugs }}
+      FORCE_PUBLISH: ${{ github.event.inputs.force_publish }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Install Kaggle CLI (>= 1.8.0)
+        run: |
+          pip install -q --upgrade kaggle
+          kaggle --version
+          python - <<'EOF'
+          import re, subprocess
+          out = subprocess.check_output(["kaggle", "--version"], text=True).strip()
+          m = re.search(r"(\d+)\.(\d+)", out)
+          assert m and tuple(map(int, m.groups())) >= (1, 8), \
+              f"нужен kaggle CLI >= 1.8.0, получен: {out}"
+          print("OK: kaggle CLI поддерживает API-токены")
+          EOF
+
+      - name: Download latest kernel output (all catalogs)
+        run: |
+          set +e
+          KERNEL_SLUGS="${KERNEL_SLUGS_INPUT:-eavprog/ecb-mfi-fetcher}"
+          echo "Using Kaggle kernel(s): $KERNEL_SLUGS"
+
+          mkdir -p ./kaggle_output
+
+          for kernel in $KERNEL_SLUGS; do
+            safe=$(printf '%s' "$kernel" | sed 's#/#__#g')
+            dest="./kaggle_output/$safe"
+            mkdir -p "$dest"
+
+            echo "=== Downloading kernel: $kernel -> $dest ==="
+            kaggle kernels output "$kernel" -p "$dest" || true
+          done
+
+          echo "=== Содержимое ./kaggle_output ==="
+          find ./kaggle_output -maxdepth 6 -type f | sort
+
+      - name: Discover catalogs and copy .gz files into data/
+        id: copy
+        run: |
+          set +e
+          shopt -s nullglob
+
+          if [ ! -d ./kaggle_output ]; then
+            echo "::error::Каталог ./kaggle_output не найден — тетрадь не отработала"
+            exit 1
+          fi
+
+          mkdir -p data
+
+          TOTAL=0
+          COPIED=0
+          SKIPPED_SAME=0
+          SKIPPED_MISSING=0
+          DUPLICATES=0
+          CHANGED_COUNT=0
+
+          declare -A SEEN_SLUG_SOURCE
+          declare -A SLUG_CHANGED
+          DISCOVERED_SLUGS_ARR=()
+
+          echo "## 📦 Найденные каталоги и файлы" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          mapfile -t META_FILES < <(find ./kaggle_output -type f -name '*_meta.json.gz' 2>/dev/null | sort)
+
+          if [ "${#META_FILES[@]}" -eq 0 ]; then
+            echo "::error::В output тетрадки не найдено ни одного *_meta.json.gz"
+            exit 1
+          fi
+
+          for meta_found in "${META_FILES[@]}"; do
+            dir=$(dirname "$meta_found")
+            slug=$(basename "$dir")
+
+            data_file="$dir/${slug}.json.gz"
+            meta_file="$dir/${slug}_meta.json.gz"
+
+            # Если в каталоге лежит meta с другим именем, но нет канонического <slug>_meta.json.gz, пропускаем.
+            if [ ! -f "$meta_file" ]; then
+              continue
+            fi
+
+            TOTAL=$((TOTAL+1))
+
+            echo "### Каталог \`$slug\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "- source: \`$dir\`" >> "$GITHUB_STEP_SUMMARY"
+
+            missing=0
+            if [ ! -f "$data_file" ]; then
+              echo "⚠️ отсутствует \`${slug}.json.gz\`" >> "$GITHUB_STEP_SUMMARY"
+              missing=$((missing+1))
+            fi
+
+            if [ ! -f "$meta_file" ]; then
+              echo "⚠️ отсутствует \`${slug}_meta.json.gz\`" >> "$GITHUB_STEP_SUMMARY"
+              missing=$((missing+1))
+            fi
+
+            if [ "$missing" -gt 0 ]; then
+              SKIPPED_MISSING=$((SKIPPED_MISSING+1))
+              echo "**пропущен** (нет обязательных .gz)" >> "$GITHUB_STEP_SUMMARY"
+              echo "" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+
+            # Защита от дубля slug из разных источников.
+            if [ -n "${SEEN_SLUG_SOURCE[$slug]:-}" ] && [ "${SEEN_SLUG_SOURCE[$slug]}" != "$dir" ]; then
+              DUPLICATES=$((DUPLICATES+1))
+              echo "::warning::Slug \`$slug\` найден в нескольких источниках: \`$dir\` и \`${SEEN_SLUG_SOURCE[$slug]}\`. Использую первый, второй пропускаю."
+              echo "**пропущен** (дубликат slug из другого источника)" >> "$GITHUB_STEP_SUMMARY"
+              echo "" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+
+            SEEN_SLUG_SOURCE[$slug]="$dir"
+            DISCOVERED_SLUGS_ARR+=("$slug")
+
+            mkdir -p "data/$slug"
+
+            changed_this_slug=0
+
+            for src in "$data_file" "$meta_file"; do
+              fname=$(basename "$src")
+              dst="data/$slug/$fname"
+
+              if [ -f "$dst" ]; then
+                # Сравниваем РАСПАКОВАННОЕ содержимое:
+                # gzip пишет mtime в заголовок, байты архива меняются каждый прогон
+                # даже при идентичных данных.
+                old_sha=$(gzip -dc "$dst" 2>/dev/null | sha256sum | cut -d' ' -f1)
+                new_sha=$(gzip -dc "$src" 2>/dev/null | sha256sum | cut -d' ' -f1)
+
+                if [ "$old_sha" = "$new_sha" ]; then
+                  echo "- \`$fname\`: без изменений (sha256 совпадает)" >> "$GITHUB_STEP_SUMMARY"
+                  SKIPPED_SAME=$((SKIPPED_SAME+1))
+                  continue
+                fi
+              fi
+
+              cp "$src" "$dst"
+              if [ $? -ne 0 ]; then
+                echo "::error::Не удалось скопировать $src -> $dst"
+                echo "- \`$fname\`: ❌ ошибка копирования" >> "$GITHUB_STEP_SUMMARY"
+                continue
+              fi
+
+              echo "- \`$fname\`: ✅ скопирован (обновлён)" >> "$GITHUB_STEP_SUMMARY"
+              COPIED=$((COPIED+1))
+              changed_this_slug=1
+            done
+
+            if [ "$changed_this_slug" -eq 1 ] && [ "${SLUG_CHANGED[$slug]:-0}" != "1" ]; then
+              SLUG_CHANGED[$slug]=1
+              CHANGED_COUNT=$((CHANGED_COUNT+1))
+            fi
+
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          if [ "${#DISCOVERED_SLUGS_ARR[@]}" -gt 0 ]; then
+            mapfile -t DISCOVERED_SORTED < <(printf '%s\n' "${DISCOVERED_SLUGS_ARR[@]}" | sort -u)
+          else
+            DISCOVERED_SORTED=()
+          fi
+
+          if [ "${#DISCOVERED_SORTED[@]}" -gt 0 ]; then
+            DISCOVERED_SLUGS_CSV=$(printf '%s,' "${DISCOVERED_SORTED[@]}")
+            DISCOVERED_SLUGS_CSV=${DISCOVERED_SLUGS_CSV%,}
+            DISCOVERED_SLUGS_SPACE="${DISCOVERED_SORTED[*]}"
+          else
+            DISCOVERED_SLUGS_CSV=""
+            DISCOVERED_SLUGS_SPACE=""
+          fi
+
+          if [ "$CHANGED_COUNT" -gt 0 ]; then
+            mapfile -t CHANGED_SORTED < <(printf '%s\n' "${!SLUG_CHANGED[@]}" | sort -u)
+            CHANGED_SLUGS_CSV=$(printf '%s,' "${CHANGED_SORTED[@]}")
+            CHANGED_SLUGS_CSV=${CHANGED_SLUGS_CSV%,}
+            CHANGED_SLUGS_SPACE="${CHANGED_SORTED[*]}"
+          else
+            CHANGED_SLUGS_CSV=""
+            CHANGED_SLUGS_SPACE=""
+          fi
+
+          echo "## 📊 Итоги копирования" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Всего найдено каталогов: **$TOTAL**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Валидных каталогов для импорта: **${#DISCOVERED_SORTED[@]}**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Файлов скопировано (изменены): **$COPIED**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Файлов без изменений: **$SKIPPED_SAME**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Пропущено каталогов (нет .gz): **$SKIPPED_MISSING**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Дубликатов slug: **$DUPLICATES**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Изменённых каталогов: **$CHANGED_COUNT**" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$DISCOVERED_SLUGS_SPACE" ]; then
+            echo "- Imported slugs: \`$DISCOVERED_SLUGS_SPACE\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -n "$CHANGED_SLUGS_SPACE" ]; then
+            echo "- Changed slugs: \`$CHANGED_SLUGS_SPACE\`" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$TOTAL" -eq 0 ]; then
+            echo "::error::Не найдено ни одного каталога в output тетрадки"
+            exit 1
+          fi
+
+          if [ "${#DISCOVERED_SORTED[@]}" -eq 0 ]; then
+            echo "::error::Все найденные каталоги повреждены или не содержат обязательных .gz"
+            exit 1
+          fi
+
+          echo "TOTAL=$TOTAL" >> "$GITHUB_ENV"
+          echo "COPIED=$COPIED" >> "$GITHUB_ENV"
+          echo "DISCOVERED_COUNT=${#DISCOVERED_SORTED[@]}" >> "$GITHUB_ENV"
+          echo "CHANGED_COUNT=$CHANGED_COUNT" >> "$GITHUB_ENV"
+          echo "DISCOVERED_SLUGS_SPACE=$DISCOVERED_SLUGS_SPACE" >> "$GITHUB_ENV"
+          echo "DISCOVERED_SLUGS_CSV=$DISCOVERED_SLUGS_CSV" >> "$GITHUB_ENV"
+          echo "CHANGED_SLUGS_SPACE=$CHANGED_SLUGS_SPACE" >> "$GITHUB_ENV"
+          echo "CHANGED_SLUGS_CSV=$CHANGED_SLUGS_CSV" >> "$GITHUB_ENV"
+          echo "ANY_OK=true" >> "$GITHUB_ENV"
+
+      - name: Validate metadata for imported catalogs
+        id: meta
+        if: env.ANY_OK == 'true'
+        run: |
+          python - <<'PY'
+          import gzip
+          import json
+          import os
+          import shutil
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          summary_lines = ["## 🔍 Валидация метаданных импортированных каталогов", ""]
+
+          raw = os.environ.get("DISCOVERED_SLUGS_CSV", "")
+          slugs = [s.strip() for s in raw.split(",") if s.strip()]
+
+          if not slugs:
+              summary_lines.append("Нет каталогов для валидации.")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+                  s.write("\n".join(summary_lines) + "\n")
+              with open(os.environ["GITHUB_ENV"], "a") as env:
+                  env.write("META_OK=true\n")
+                  env.write("META_OK_COUNT=0\n")
+                  env.write("META_BAD_COUNT=0\n")
+              sys.exit(0)
+
+          ok_catalogs = []
+          bad_catalogs = []
+
+          def is_tracked(slug: str) -> bool:
+              path = f"data/{slug}"
+              res = subprocess.run(
+                  ["git", "ls-tree", "--name-only", "HEAD", path],
+                  capture_output=True,
+                  text=True,
+              )
+              return res.returncode == 0 and res.stdout.strip() != ""
+
+          def rollback_slug(slug: str) -> None:
+              path = Path("data") / slug
+              if not path.exists():
+                  return
+
+              if is_tracked(slug):
+                  # Возвращаем отслеживаемые файлы к состоянию HEAD и удаляем только новые untracked-файлы.
+                  subprocess.run(
+                      ["git", "checkout", "HEAD", "--", f"data/{slug}"],
+                      stdout=subprocess.DEVNULL,
+                      stderr=subprocess.DEVNULL,
+                  )
+                  subprocess.run(
+                      ["git", "clean", "-fd", f"data/{slug}"],
+                      stdout=subprocess.DEVNULL,
+                      stderr=subprocess.DEVNULL,
+                  )
+              else:
+                  # Новый каталог не был в HEAD — полностью удаляем.
+                  shutil.rmtree(path, ignore_errors=True)
+
+          for slug in slugs:
+              data_path = Path("data") / slug / f"{slug}.json.gz"
+              meta_path = Path("data") / slug / f"{slug}_meta.json.gz"
+
+              try:
+                  if not data_path.is_file():
+                      raise FileNotFoundError(f"нет файла {data_path}")
+
+                  if not meta_path.is_file():
+                      raise FileNotFoundError(f"нет файла {meta_path}")
+
+                  with gzip.open(meta_path, "rt", encoding="utf-8") as f:
+                      m = json.load(f)
+
+                  if not isinstance(m, dict):
+                      raise ValueError("meta не является объектом")
+
+                  records = m.get("records_count")
+                  if not isinstance(records, int) or records <= 0:
+                      raise ValueError(f"records_count={records!r}")
+
+                  classifier = m.get("classifier")
+                  if classifier != slug:
+                      raise ValueError(f"classifier={classifier!r}, ожидался {slug!r}")
+
+                  date = m.get("actualization_date")
+                  if not date or date == "Не указана":
+                      raise ValueError(f"actualization_date={date!r}")
+
+                  cols = m.get("columns")
+                  if not isinstance(cols, list) or len(cols) == 0:
+                      raise ValueError("columns: пустой или не список")
+
+                  ok_catalogs.append(slug)
+                  summary_lines.append(
+                      f"- ✅ `{slug}`: {records} записей, дата {date}, {len(cols)} колонок"
+                  )
+
+              except Exception as e:
+                  bad_catalogs.append(slug)
+                  summary_lines.append(f"- ❌ `{slug}`: {e}")
+                  rollback_slug(slug)
+
+          summary_lines.append("")
+          summary_lines.append(f"Прошли валидацию: **{len(ok_catalogs)}**")
+          summary_lines.append(f"Провалили: **{len(bad_catalogs)}**")
+
+          if bad_catalogs:
+              summary_lines.append("")
+              summary_lines.append("Провалившие каталоги откачены к last-good или удалены, если были новыми.")
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as s:
+              s.write("\n".join(summary_lines) + "\n")
+
+          if len(ok_catalogs) == 0:
+              print(f"::error::Все импортированные каталоги ({len(bad_catalogs)}) провалили валидацию")
+              sys.exit(1)
+
+          if bad_catalogs:
+              print(f"::warning::Провалили валидацию: {bad_catalogs} — их данные не обновлены")
+
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write("META_OK=true\n")
+              env.write(f"META_OK_COUNT={len(ok_catalogs)}\n")
+              env.write(f"META_BAD_COUNT={len(bad_catalogs)}\n")
+          PY
+
+      - name: Commit and push changes
+        id: commit
+        if: env.ANY_OK == 'true' && env.META_OK == 'true'
+        run: |
+          set -e
+
+          git config --local user.email "github-actions@github.com"
+          git config --local user.name "GitHub Actions"
+
+          git add data/
+
+          if git diff --cached --quiet; then
+            if [ "$FORCE_PUBLISH" = "true" ]; then
+              git commit --allow-empty -m "chore: force Pages republish of daily fetcher snapshot"
+              git pull --rebase origin main
+              git push
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              echo "✅ Пустой коммит запушен — Pages принудительно переопубликует текущий снапшот"
+            else
+              echo "✅ Изменений в данных нет — коммит и push пропущены"
+              echo "📌 Норма: байты .gz могут меняться от gzip-mtime, но sha256 распакованного совпадает."
+              echo "   Чтобы форснуть публикацию без изменений — запусти dispatch с force_publish=true."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
+
+          UPDATED=$(git diff --cached --name-only | awk -F'/' '$1=="data" {print $2}' | sort -u | paste -sd, -)
+          DATE_TAG=$(date -u +%Y-%m-%d)
+
+          # БЕЗ [skip ci]: коммит должен триггерить публикацию GitHub Pages.
+          git commit -m "Auto-update: daily fetcher data snapshot ${DATE_TAG} [${UPDATED}]"
+
+          # Защита от race при параллельных курьерах: перед push тянем main и переигрываем свой коммит.
+          git pull --rebase origin main
+
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "✅ Запушены изменения каталогов: ${UPDATED}"
+
+      - name: Smoke test published URLs (non-blocking)
+        if: steps.commit.outputs.pushed == 'true'
+        run: |
+          set +e
+          BASE="https://prog815.github.io/data"
+
+          SLUGS="${CHANGED_SLUGS_SPACE}"
+          if [ -z "$SLUGS" ]; then
+            SLUGS="ecb_mfi"
+          fi
+
+          read -r -a SLUG_ARR <<< "$SLUGS"
+
+          # Не тестируем слишком много URL за один прогон.
+          # Если изменённых каталогов больше 25, проверяем первые 25.
+          if [ "${#SLUG_ARR[@]}" -gt 25 ]; then
+            SLUG_ARR=("${SLUG_ARR[@]:0:25}")
+          fi
+
+          echo "## 🌐 Smoke test опубликованных URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Проверяемые slug: \`${SLUG_ARR[*]}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          declare -A DONE
+          for s in "${SLUG_ARR[@]}"; do
+            DONE[$s]=0
+          done
+
+          MAX_TRIES=9
+          SLEEP=20
+
+          for i in $(seq 1 "$MAX_TRIES"); do
+            allok=1
+            for s in "${SLUG_ARR[@]}"; do
+              if [ "${DONE[$s]}" = "1" ]; then
+                continue
+              fi
+
+              data_ok=0
+              meta_ok=0
+
+              if curl -fsS "$BASE/$s/$s.json.gz" 2>/dev/null | gzip -t 2>/dev/null; then
+                data_ok=1
+              fi
+
+              if curl -fsS "$BASE/$s/${s}_meta.json.gz" 2>/dev/null | gzip -t 2>/dev/null; then
+                meta_ok=1
+              fi
+
+              if [ "$data_ok" -eq 1 ] && [ "$meta_ok" -eq 1 ]; then
+                DONE[$s]=1
+              else
+                allok=0
+              fi
+            done
+
+            if [ "$allok" -eq 1 ]; then
+              break
+            fi
+
+            sleep "$SLEEP"
+          done
+
+          fail=0
+          for s in "${SLUG_ARR[@]}"; do
+            if [ "${DONE[$s]}" = "1" ]; then
+              len=$(curl -fsSI "$BASE/$s/$s.json.gz" 2>/dev/null | grep -i '^content-length' | tr -d '\r' | awk '{print $2}')
+              echo "- ✅ \`$s\`: опубликован и валиден как gzip (content-length data: ${len:-?})" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- ❌ \`$s\`: НЕ опубликован за $((MAX_TRIES*SLEEP))s → $BASE/$s/$s.json.gz и $BASE/$s/${s}_meta.json.gz" >> "$GITHUB_STEP_SUMMARY"
+              fail=1
+            fi
+          done
+
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$fail" -eq 0 ]; then
+            echo "✅ Smoke test: все проверенные URL опубликованы." >> "$GITHUB_STEP_SUMMARY"
+            echo "✅ Smoke test: все URL опубликованы."
+          else
+            echo "⚠️ Smoke test: часть URL не опубликовалась. Если Pages в режиме GitHub Actions — дождитесь завершения pages-build-deployment и проверьте curl вручную. Если в режиме Deploy from a branch — убедитесь, что .nojekyll в корне и источником выбрана ветка main." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Smoke test: часть URL не опубликовалась — см. step summary."
+          fi
+
+          exit 0
