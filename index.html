@@ -4,166 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Центральный Хаб «Классик» — навигация по справочникам</title>
-<meta name="description" content="Единая навигация по 70 справочникам экосистемы «Классик»: 14 классификаторов, 29 наборов открытых данных и 27 реестров Банка России.">
+<meta name="description" content="Единая точка навигации по всем справочникам экосистемы «Классик»: 70 справочников — 14 классификаторов, 29 наборов открытых данных и 27 реестров Банка России. Поиск по коду, названию или тегам.">
 <link rel="canonical" href="https://prog815.github.io/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Экосистема «Классик»">
-<meta property="og:title" content="Центральный Хаб «Классик»">
-<meta property="og:description" content="Навигация по 70 справочникам: классификаторы, открытые данные и реестры Банка России.">
+<meta property="og:title" content="Центральный Хаб «Классик» — навигация по справочникам">
+<meta property="og:description" content="70 справочников в одном месте: 14 классификаторов, 29 наборов открытых данных и 27 реестров Банка России. Поиск по коду, названию или тегам.">
 <meta property="og:url" content="https://prog815.github.io/">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-
-<!-- Twitter -->
+<meta property="og:image" content="https://prog815.github.io/banner.svg?v=1.0.1">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Центральный Хаб «Классик»">
-<meta name="twitter:description" content="Навигация по 70 справочникам экосистемы «Классик».">
+<meta name="twitter:title" content="Центральный Хаб «Классик» — навигация по справочникам">
+<meta name="twitter:description" content="70 справочников: 14 классификаторов, 29 открытых данных, 27 реестров Банка России. Поиск по коду, названию или тегам.">
+<link rel="icon" type="image/svg+xml" href="https://prog815.github.io/favicon.svg?v=1.0.0">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="index,follow,max-image-preview:large">
 
-<link rel="icon" href="https://prog815.github.io/favicon.svg?v=1.0.0" type="image/svg+xml">
-
-<style>
-  :root{
-    --bg:#f5f7fb; --bg-blur:rgba(245,247,251,.85);
-    --bg-grad:radial-gradient(1100px 600px at 15% -10%, #dbeafe 0%, transparent 60%), radial-gradient(900px 500px at 90% 0%, #ede9fe 0%, transparent 55%);
-    --card:#ffffff; --chip:#f1f5f9; --text:#0f172a; --muted:#5b6b7f; --border:#e2e8f0;
-    --accent:#2563eb; --accent-soft:#eff6ff; --accent-ring:rgba(37,99,235,.25);
-    --accent-2:#7c3aed; --accent-2-soft:#f5f3ff;
-    --warn:#b45309; --warn-soft:#fff7ed;
-    --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
-    --radius:12px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0b1120; --bg-blur:rgba(11,17,32,.85); --card:#111a2c; --chip:rgba(148,163,184,.12);
-      --text:#e6edf7; --muted:#94a3b8; --border:#1e293b;
-      --accent:#60a5fa; --accent-soft:rgba(96,165,250,.12); --accent-ring:rgba(96,165,250,.35);
-      --accent-2:#a78bfa; --accent-2-soft:rgba(167,139,250,.12);
-      --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
-      --bg-grad:radial-gradient(900px 500px at 15% -10%, rgba(37,99,235,.18), transparent 60%), radial-gradient(800px 400px at 90% 0%, rgba(124,58,237,.16), transparent 55%);
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box} html{scroll-behavior:smooth}
-  body{margin:0; line-height:1.5; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--text); background-color:var(--bg); background-image:var(--bg-grad); background-attachment:fixed; -webkit-font-smoothing:antialiased;}
-  .wrap{width:min(800px,100% - 32px); margin-inline:auto} /* Узкая колонка как в справочниках */
-  a{color:inherit}
-  .skip{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
-  .skip:focus{left:8px; top:8px; width:auto; height:auto; padding:10px 14px; z-index:100; background:var(--card); color:var(--text); border:1px solid var(--accent); border-radius:10px; text-decoration:none}
-
-  /* Hero */
-  .hero{padding:48px 0 24px; display:flex; flex-direction:column; gap:16px}
-  .brand{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:6px 12px; border-radius:999px; width:fit-content}
-  h1{font-size:clamp(28px,5vw,36px); line-height:1.1; letter-spacing:-.02em; margin:0}
-  .lead{margin:0; font-size:16px; color:var(--muted); max-width:60ch}
-  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
-  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; font-size:14px; font-weight:600; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; text-decoration:none; transition:all .15s}
-  .btn:hover{border-color:var(--accent); color:var(--accent)}
-  .btn:focus-visible{outline:2px solid var(--accent-ring); outline-offset:2px}
-  .btn--primary{background:var(--accent); color:#fff; border-color:var(--accent)}
-  .btn--primary:hover{background:#1d4ed8; border-color:#1d4ed8; color:#fff}
-
-  /* Stats */
-  .stats-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:8px}
-  .stat-box{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center}
-  .stat-box b{display:block; font-size:22px; color:var(--accent); line-height:1.2}
-  .stat-box span{font-size:12px; color:var(--muted)}
-
-  /* Controls */
-  .controls{display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 16px; position:sticky; top:0; z-index:20; background:var(--bg-blur); backdrop-filter:blur(12px); padding:12px 0; border-bottom:1px solid var(--border)}
-  .controls input, .controls select{flex:1 1 200px; padding:10px 14px; font-size:15px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); outline:none}
-  .controls input:focus, .controls select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring)}
-  .controls .btn-reset{display:none; align-items:center; gap:6px; padding:10px 14px; font-size:14px; font-weight:600; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer}
-  .controls .btn-reset.visible{display:inline-flex}
-  .controls .btn-reset:hover{color:var(--warn); border-color:var(--warn)}
-
-  /* Results & Pagination */
-  .results-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:14px; color:var(--muted)}
-  .results-header b{color:var(--text)}
-  
-  .card{position:relative; display:flex; flex-direction:column; gap:10px; padding:20px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:16px; transition:transform .15s, border-color .15s}
-  .card[data-category="opendata"]{border-left-color:var(--accent-2)}
-  .card[data-category="cbr"]{border-left-color:var(--warn)}
-  .card:hover{transform:translateY(-2px); border-color:var(--accent)}
-  .card[hidden]{display:none !important} /* Для пагинации и фильтрации */
-
-  .card__top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
-  .code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:6px; cursor:pointer; transition:background .15s}
-  .code:hover{background:var(--accent); color:#fff}
-  .badge{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; font-weight:600}
-  .badge--opendata{color:var(--accent-2); border-color:var(--accent-2); background:var(--accent-2-soft)}
-  .badge--cbr{color:var(--warn); border-color:var(--warn); background:var(--warn-soft)}
-
-  .card h3{margin:0; font-size:18px; line-height:1.3}
-  .card h3 a{text-decoration:none; color:var(--text); font-weight:700}
-  .card h3 a:hover{color:var(--accent)}
-  .card .desc{margin:0; font-size:14px; color:var(--muted); line-height:1.5}
-  
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; padding:0; list-style:none}
-  .tags li{font-size:12px; color:var(--muted); background:var(--chip); border-radius:6px; padding:3px 8px}
-
-  .load-more-wrap{text-align:center; margin:32px 0}
-  .no-result{text-align:center; padding:48px 20px; color:var(--muted); font-size:15px; display:none}
-  .no-result.visible{display:block}
-
-  /* Footer */
-  .footer{margin-top:64px; padding:32px 0; background:var(--card); border-top:1px solid var(--border)}
-  .footer__row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:0; list-style:none}
-  .footer__row + .footer__row{margin-top:16px; padding-top:16px; border-top:1px solid var(--border)}
-  .footer a{font-size:14px; color:var(--muted); text-decoration:none}
-  .footer a:hover{color:var(--accent)}
-  .footer__contacts{justify-content:center; gap:8px 20px}
-  .footer__meta{justify-content:center; font-size:13px; color:var(--muted); gap:6px 16px}
-
-  /* Scroll Buttons */
-  .scroll-btns{position:fixed; bottom:24px; right:24px; display:flex; flex-direction:column; gap:8px; z-index:50; opacity:0; pointer-events:none; transition:opacity .2s}
-  .scroll-btns.visible{opacity:1; pointer-events:auto}
-  .scroll-btn{width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow); font-size:18px}
-  .scroll-btn:hover{background:var(--accent); color:#fff; border-color:var(--accent)}
-
-  /* Toast */
-  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--text); color:var(--bg); padding:10px 20px; border-radius:10px; font-size:14px; font-weight:500; z-index:100; transition:transform .3s cubic-bezier(.4,0,.2,1); pointer-events:none}
-  .toast.show{transform:translateX(-50%) translateY(0)}
-
-  @media (max-width:640px){
-    .hero{padding-top:32px}
-    .controls{flex-direction:column}
-    .controls input, .controls select, .controls .btn-reset{width:100%; flex:1 1 100%}
-  }
-</style>
-
-<!-- Yandex.Metrika -->
-<script>
-  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-  ym(105817342, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true });
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/105817342" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SM54ENZHYS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date()); gtag('config', 'G-SM54ENZHYS');
-</script>
-
-<!-- Structured data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://prog815.github.io/#page",
+  "name": "Центральный Хаб «Классик» — навигация по справочникам",
+  "description": "Единая точка навигации по всем классификаторам, наборам открытых данных и реестрам Банка России экосистемы «Классик».",
   "url": "https://prog815.github.io/",
-  "name": "Центральный Хаб «Классик»",
-  "description": "Единая навигация по 70 справочникам экосистемы «Классик».",
-  "inLanguage": "ru",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Экосистема «Классик»",
+    "url": "https://prog815.github.io/"
+  },
   "author": {
     "@type": "Person",
     "sameAs": [
@@ -172,13 +40,7 @@
       "https://max.ru/channel_prog815",
       "https://www.linkedin.com/in/eavprog/",
       "https://x.com/EninAleksey"
-      ]
-  },
-  "isPartOf": {
-    "@type": "WebSite",
-    "@id": "https://prog815.github.io/#website",
-    "url": "https://prog815.github.io/",
-    "name": "Экосистема «Классик»"
+    ]
   },
   "mainEntity": {
     "@type": "ItemList",
@@ -258,52 +120,249 @@
   }
 }
 </script>
-</head>
-<body id="top">
 
-<a class="skip" href="#content">Перейти к содержимому</a>
+<script>
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();
+  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+  ym(105817342, "init", {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true
+  });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/105817342" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SM54ENZHYS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SM54ENZHYS');
+</script>
+
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --ink:#0f172a; --muted:#5b6b7f;
+    --line:#e2e8f0;
+    --accent:#2563eb; --accent-soft:rgba(37,99,235,.10);
+    --accent-2:#7c3aed; --accent-2-soft:rgba(124,58,237,.10);
+    --warn:#b45309; --warn-soft:rgba(180,83,9,.12);
+    --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+    --radius:12px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --bg-grad:
+      radial-gradient(600px 300px at 12% 0%, rgba(219,234,254,.75), transparent 70%),
+      radial-gradient(600px 300px at 88% 0%, rgba(237,233,254,.75), transparent 70%);
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0b1120; --panel:#111a2c; --ink:#e2e8f0; --muted:#94a3b8;
+      --line:#1e293b;
+      --accent:#60a5fa; --accent-soft:rgba(96,165,250,.16);
+      --accent-2:#a78bfa; --accent-2-soft:rgba(167,139,250,.16);
+      --warn:#fbbf24; --warn-soft:rgba(251,191,36,.16);
+      --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4);
+      --bg-grad:
+        radial-gradient(600px 300px at 12% 0%, rgba(30,58,138,.25), transparent 70%),
+        radial-gradient(600px 300px at 88% 0%, rgba(76,29,149,.25), transparent 70%);
+    }
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); background-image:var(--bg-grad); background-repeat:no-repeat;
+    color:var(--ink);
+    font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(800px, 100% - 32px); margin:0 auto}
+
+  .skip-link{
+    position:absolute; left:-9999px; top:0;
+    background:var(--panel); color:var(--accent);
+    padding:8px 14px; border-radius:0 0 10px 0; z-index:100;
+  }
+  .skip-link:focus{left:0}
+
+  header.hero{padding:28px 0 8px}
+  .brand-chip{
+    display:inline-block; font-size:12px; font-weight:700; letter-spacing:.04em;
+    color:var(--accent); background:var(--accent-soft);
+    border:1px solid var(--accent); border-radius:99px; padding:4px 12px;
+    margin-bottom:10px;
+  }
+  h1{font-size:clamp(28px,5vw,36px); margin:0 0 8px; letter-spacing:-.02em; line-height:1.2}
+  .lead{color:var(--muted); margin:0 0 14px; font-size:15px; max-width:640px}
+  .hero-actions{display:flex; gap:8px; flex-wrap:wrap}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    font:inherit; font-size:13px; font-weight:500;
+    color:var(--muted); background:var(--panel);
+    border:1px solid var(--line); border-radius:10px;
+    padding:8px 12px; cursor:pointer; transition:all .2s;
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent); text-decoration:none}
+  .btn svg{width:14px; height:14px; fill:currentColor}
+  .btn--primary{
+    display:block; width:100%; margin:16px 0; padding:14px;
+    font-size:14px; font-weight:600;
+    background:var(--accent); border-color:var(--accent); color:#ffffff;
+    border-radius:var(--radius);
+  }
+  .btn--primary:hover{filter:brightness(1.08); color:#ffffff}
+  @media(prefers-color-scheme:dark){
+    .btn--primary{color:#0b1120}
+    .btn--primary:hover{color:#0b1120}
+  }
+
+  .controls{padding:14px 0; border-bottom:1px solid var(--line)}
+  .controls__inner{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+  .controls input[type=search]{
+    flex:1; min-width:220px; font-size:16px; padding:12px 16px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--panel); color:var(--ink); outline:none;
+    transition:border-color .2s;
+  }
+  .controls input[type=search]:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .controls select{
+    font:inherit; font-size:13px; padding:12px 10px;
+    border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--panel); color:var(--ink); outline:none;
+    transition:border-color .2s; max-width:100%;
+  }
+  .controls select:focus{border-color:var(--accent)}
+  @media(max-width:640px){
+    .controls__inner{flex-direction:column; align-items:stretch}
+    .controls select{width:100%}
+    header.hero{padding-top:18px}
+  }
+
+  .results-header{
+    display:flex; justify-content:space-between; align-items:center;
+    gap:8px; flex-wrap:wrap;
+    margin:14px 0 12px; font-size:13px; color:var(--muted);
+  }
+  .results-header b{color:var(--ink)}
+
+  #results-list{display:flex; flex-direction:column; gap:12px; padding-bottom:8px}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    border-radius:var(--radius); padding:16px;
+    box-shadow:var(--shadow);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .card:hover{border-color:var(--accent); box-shadow:0 2px 4px rgba(15,23,42,.08),0 12px 32px rgba(15,23,42,.12)}
+  .card[data-category="classifiers"]{border-left-color:var(--accent)}
+  .card[data-category="opendata"]{border-left-color:var(--accent-2)}
+  .card[data-category="cbr"]{border-left-color:var(--warn)}
+
+  .card__top{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap}
+  .code{
+    font-family:var(--mono); font-size:13px; font-weight:600;
+    color:var(--accent); background:var(--accent-soft);
+    border:1px solid var(--line); border-radius:6px;
+    padding:2px 8px; cursor:pointer; word-break:break-all;
+  }
+  .code:hover{border-color:var(--accent)}
+  .badge{
+    font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    border:1px solid var(--accent); border-radius:99px; padding:3px 10px;
+    white-space:nowrap;
+  }
+  .badge--opendata{color:var(--accent-2); background:var(--accent-2-soft); border-color:var(--accent-2)}
+  .badge--cbr{color:var(--warn); background:var(--warn-soft); border-color:var(--warn)}
+
+  .card h3{font-size:18px; font-weight:700; margin:0 0 6px; line-height:1.3}
+  .card h3 a{color:var(--ink)}
+  .card h3 a:hover{color:var(--accent); text-decoration:none}
+  .card .desc{font-size:14px; color:var(--muted); margin:0 0 10px}
+  .card .tags{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0}
+  .card .tags li{
+    font-size:12px; color:var(--muted);
+    background:var(--bg); border:1px solid var(--line);
+    border-radius:99px; padding:2px 8px;
+  }
+
+  .no-result{padding:32px 4px; text-align:center; color:var(--muted); line-height:1.6}
+
+  footer.footer{margin-top:40px; border-top:1px solid var(--line); padding:20px 0 32px; color:var(--muted); font-size:13px}
+  .footer__contacts{margin:0 0 10px}
+  .footer__contacts a{color:var(--accent)}
+  .footer__meta{display:flex; gap:12px; flex-wrap:wrap; font-size:12px}
+
+  .scroll-btns{
+    position:fixed; right:20px; bottom:24px; z-index:50;
+    display:none; flex-direction:column; gap:8px;
+  }
+  .scroll-btns.show{display:flex}
+  .scroll-btn{
+    width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line); background:var(--panel); color:var(--accent);
+    font-size:20px; cursor:pointer; box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .scroll-btn:hover{background:var(--accent-soft); border-color:var(--accent)}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:99px;
+    font-size:13px; font-weight:500; opacity:0; pointer-events:none;
+    transition:opacity .2s, transform .2s; z-index:60;
+    max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Перейти к содержимому</a>
 
 <header class="hero">
   <div class="wrap">
-    <span class="brand">📚 Экосистема «Классик»</span>
+    <span class="brand-chip">📚 Экосистема «Классик»</span>
     <h1>Центральный Хаб справочников</h1>
     <p class="lead">Единая точка навигации по всем классификаторам, наборам открытых данных и реестрам Банка России. Поиск по коду, названию или тегам.</p>
-    
     <div class="hero-actions">
-      <button class="btn" id="bookmark-btn" title="Добавить страницу в закладки браузера">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-        В закладки
+      <button type="button" class="btn" id="bookmark-btn" title="Добавить страницу в закладки браузера" aria-label="Добавить в закладки">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2a2 2 0 0 0-2 2v18l8-5 8 5V4a2 2 0 0 0-2-2H6zm0 2h12v14.5l-6-3.75L6 18.5V4z"/></svg>
+        <span>В закладки</span>
       </button>
-      <a href="https://github.com/prog815/prog815.github.io#readme" class="btn" target="_blank" rel="noopener">Описание проекта</a>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-box"><b>14</b><span>Классификаторы</span></div>
-      <div class="stat-box"><b>29</b><span>Открытые данные</span></div>
-      <div class="stat-box"><b>27</b><span>Реестры ЦБ РФ</span></div>
-      <div class="stat-box"><b>70</b><span>Всего справочников</span></div
+      <a class="btn" href="https://github.com/prog815/prog815.github.io#readme" target="_blank" rel="noopener" title="Исходный код и описание проекта">Описание проекта</a>
     </div>
   </div>
 </header>
 
-<main class="wrap" id="content">
-  <div class="controls">
-    <input type="search" id="hub-search" placeholder="Поиск по коду, названию или тегам..." aria-label="Поиск справочников" autocomplete="off">
-    <select id="hub-filter" aria-label="Фильтр по разделу">
+<div class="controls" id="content">
+  <div class="wrap controls__inner">
+    <input id="hub-search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Поиск по коду, названию или тегам..."
+           title="Поиск по коду, названию, описанию и тегам всех справочников">
+    <select id="hub-filter" autocomplete="off" title="Фильтр по разделу">
       <option value="all">Все разделы (70)</option>
       <option value="classifiers">Классификаторы (14)</option>
       <option value="opendata">Открытые данные (29)</option>
       <option value="cbr">Банк России (27)</option>
     </select>
-    <button class="btn-reset" id="reset-all" title="Очистить поиск и фильтры">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      Сбросить
-    </button>
+    <button type="button" class="btn" id="reset-all" hidden title="Очистить поиск и вернуть фильтр по умолчанию">Сбросить</button>
   </div>
+</div>
 
+<main class="wrap">
   <div class="results-header">
-    <span>Найдено: <b id="results-count">70</b></span>
-    <span style="font-size:12px">Обновлено: 20.12.2026</span>
+    <div>Найдено: <b id="results-count">70</b></div>
+    <div class="updated">Обновлено: 20.12.2026</div>
   </div>
 
   <div id="results-list">
@@ -1008,162 +1067,207 @@
     </article>
   </div>
 
-  <div class="load-more-wrap">
-    <button class="btn btn--primary" id="load-more-btn">Показать ещё 20</button>
-  </div>
+  <button class="btn btn--primary" id="load-more-btn" hidden>Показать ещё 20</button>
 
-  <div class="no-result" id="no-result">
+  <div class="no-result" id="no-result" hidden>
     Справочники по вашему запросу не найдены. Попробуйте изменить поисковый запрос или сбросить фильтры.
   </div>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <ul class="footer__row footer__contacts">
-      <li><a href="https://m.vk.ru/alekseyenin" rel="me noopener" target="_blank" title="ВКонтакте">ВКонтакте</a></li>
-      <li><a href="https://t.me/AlekseyEnin" rel="me noopener" target="_blank" title="Telegram">Telegram</a></li>
-      <li><a href="https://max.ru/channel_prog815" rel="me noopener" target="_blank" title="MAX">MAX</a></li>
-      <li><a href="https://www.linkedin.com/in/eavprog/" rel="me noopener" target="_blank" title="LinkedIn">LinkedIn</a></li>
-      <li><a href="https://x.com/EninAleksey" rel="me noopener" target="_blank" title="X (Twitter)">X</a></li
-    </ul>
-    <ul class="footer__row footer__meta">
-      <li>© 2026 Экосистема «Классик»</li>
-      <li>v2.1.0</li>
-      <li>Данные обновляются ежедневно</li>
-    </ul>
+    <div class="footer__contacts">
+      <a href="https://m.vk.ru/alekseyenin" target="_blank" rel="me noopener" title="ВКонтакте">ВКонтакте</a> ·
+      <a href="https://t.me/AlekseyEnin" target="_blank" rel="me noopener" title="Telegram">Telegram</a> ·
+      <a href="https://max.ru/channel_prog815" target="_blank" rel="me noopener" title="MAX">MAX</a> ·
+      <a href="https://www.linkedin.com/in/eavprog/" target="_blank" rel="me noopener" title="LinkedIn">LinkedIn</a> ·
+      <a href="https://x.com/EninAleksey" target="_blank" rel="me noopener" title="X">X</a>
+    </div>
+    <div class="footer__meta">
+      <span>© 2026 Экосистема «Классик»</span>
+      <span>v2.2.0</span>
+      <span>Данные обновляются ежедневно</span>
+    </div>
   </div>
 </footer>
 
 <div class="scroll-btns" id="scroll-btns">
-  <button class="scroll-btn" id="scroll-up" title="Наверх">↑</button>
-  <button class="scroll-btn" id="scroll-down" title="Вниз">↓</button>
+  <button type="button" class="scroll-btn" id="scroll-up" title="Прокрутить страницу в начало" aria-label="Вверх">↑</button>
+  <button type="button" class="scroll-btn" id="scroll-down" title="Прокрутить страницу в конец" aria-label="Вниз">↓</button>
 </div>
+<div class="toast" id="toast">Скопировано</div>
 
-<div class="toast" id="toast"></div>
-
-<!-- Трекинг кликов -->
 <script>
-(function () {
-  function slug(s) { return String(s).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
-  document.querySelectorAll(".card a[href]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      var card = a.closest(".card"); if (!card) return;
-      var codeEl = card.querySelector(".code");
-      var code = codeEl ? codeEl.textContent.trim() : "";
-      var goal = "hub_click_" + slug(code);
-      try { if (window.ym) window.ym(105817342, "reachGoal", goal); } catch (e) {}
-      try { if (window.gtag) window.gtag("event", "catalog_click", { catalog: code, link_url: a.href }); } catch (e) {}
-    });
+(function(){
+  "use strict";
+  function slug(s){
+    return String(s || '').toLowerCase().replace(/ё/g, 'е')
+      .replace(/[^a-z0-9а-я]+/g, '_').replace(/^_+|_+$/g, '');
+  }
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var a = t.closest('.card a[href]');
+    if(!a) return;
+    var card = a.closest('.card');
+    if(!card) return;
+    var codeEl = card.querySelector('.code');
+    var sl = slug(codeEl ? codeEl.textContent : '');
+    if(!sl) return;
+    try { if(window.ym) window.ym(105817342, 'reachGoal', 'hub_click_' + sl); } catch(e){}
+    try { if(window.gtag) window.gtag('event', 'catalog_click', { catalog: sl, link_url: a.href }); } catch(e){}
   });
 })();
 </script>
 
-<!-- Логика Хаба: Фильтрация, Пагинация, Скролл, Закладки -->
 <script>
-(function() {
-  const searchInput = document.getElementById('hub-search');
-  const filterSelect = document.getElementById('hub-filter');
-  const resetBtn = document.getElementById('reset-all');
-  const resultsList = document.getElementById('results-list');
-  const resultsCount = document.getElementById('results-count');
-  const noResult = document.getElementById('no-result');
-  const loadMoreBtn = document.getElementById('load-more-btn');
-  const scrollBtns = document.getElementById('scroll-btns');
-  const toast = document.getElementById('toast');
+(function(){
+  "use strict";
 
-  const cards = Array.from(document.querySelectorAll('.card'));
-  const PAGE_SIZE = 20;
-  let currentPage = 1;
-  let visibleCards = [];
+  var PAGE = 20;
 
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2500);
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#results-list .card'));
+  var search = document.getElementById('hub-search');
+  var filter = document.getElementById('hub-filter');
+  var resetBtn = document.getElementById('reset-all');
+  var countEl = document.getElementById('results-count');
+  var moreBtn = document.getElementById('load-more-btn');
+  var noResult = document.getElementById('no-result');
+  var toastEl = document.getElementById('toast');
+  var bookmarkBtn = document.getElementById('bookmark-btn');
+  var scrollWrap = document.getElementById('scroll-btns');
+  var upBtn = document.getElementById('scroll-up');
+  var downBtn = document.getElementById('scroll-down');
+
+  var currentPage = 1;
+  var toastTimer = null;
+
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2500);
   }
 
-  function filterAndPaginate(resetPage = true) {
-    const query = searchInput.value.toLowerCase().trim();
-    const category = filterSelect.value;
+  /* Пересчёт счётчиков разделов по ФАКТИЧЕСКОМУ набору карточек в DOM.
+   * Страховка: даже если маркеры сборки когда-то разъедутся с составом,
+   * фильтр и счётчик покажут числа из имеющегося набора. */
+  function recountCategories(){
+    var counts = { classifiers: 0, opendata: 0, cbr: 0 };
+    var total = 0;
+    for (var i = 0; i < cards.length; i++){
+      var cat = cards[i].getAttribute('data-category');
+      if (Object.prototype.hasOwnProperty.call(counts, cat)) counts[cat]++;
+      total++;
+    }
+    var labels = {
+      all: 'Все разделы (' + total + ')',
+      classifiers: 'Классификаторы (' + counts.classifiers + ')',
+      opendata: 'Открытые данные (' + counts.opendata + ')',
+      cbr: 'Банк России (' + counts.cbr + ')'
+    };
+    for (var j = 0; j < filter.options.length; j++){
+      var opt = filter.options[j];
+      if (labels[opt.value]) opt.textContent = labels[opt.value];
+    }
+    return total;
+  }
 
-    visibleCards = cards.filter(card => {
-      const cardCategory = card.getAttribute('data-category');
-      const searchable = card.getAttribute('data-searchable') || '';
-      const matchesCategory = category === 'all' || cardCategory === category;
-      const matchesSearch = !query || searchable.includes(query);
-      return matchesCategory && matchesSearch;
-    });
+  function cardMatches(card, query, category){
+    if (category !== 'all' && card.getAttribute('data-category') !== category) return false;
+    if (!query) return true;
+    var hay = card.getAttribute('data-searchable') || '';
+    return hay.indexOf(query) !== -1;
+  }
 
-    // Скрываем все
-    cards.forEach(c => c.setAttribute('hidden', ''));
-    
-    // Показываем текущую страницу
-    const showCount = resetPage ? PAGE_SIZE : (currentPage * PAGE_SIZE);
-    visibleCards.slice(0, showCount).forEach(c => c.removeAttribute('hidden'));
-
-    // Обновляем UI
-    resultsCount.textContent = visibleCards.length;
-    noResult.classList.toggle('visible', visibleCards.length === 0);
-    loadMoreBtn.parentElement.style.display = (visibleCards.length > showCount) ? 'block' : 'none';
-    
-    // Кнопка сброса
-    const isDirty = query !== '' || category !== 'all';
-    resetBtn.classList.toggle('visible', isDirty);
-
+  function filterAndPaginate(resetPage){
     if (resetPage) currentPage = 1;
+
+    var query = search.value.toLowerCase().trim();
+    var category = filter.value;
+
+    var matched = [];
+    for (var i = 0; i < cards.length; i++){
+      if (cardMatches(cards[i], query, category)) matched.push(cards[i]);
+    }
+
+    for (var k = 0; k < cards.length; k++) cards[k].hidden = true;
+    var shown = Math.min(currentPage * PAGE, matched.length);
+    for (var m = 0; m < shown; m++) matched[m].hidden = false;
+
+    countEl.textContent = fmt(matched.length);
+    noResult.hidden = (matched.length !== 0);
+
+    if (shown < matched.length){
+      var left = matched.length - shown;
+      moreBtn.textContent = 'Показать ещё +' + Math.min(PAGE, left) +
+        ' (показано ' + fmt(shown) + ' из ' + fmt(matched.length) + ')';
+      moreBtn.hidden = false;
+    } else {
+      moreBtn.hidden = true;
+    }
+
+    resetBtn.hidden = !(query || category !== 'all');
   }
 
-  searchInput.addEventListener('input', () => filterAndPaginate(true));
-  filterSelect.addEventListener('change', () => filterAndPaginate(true));
-  
-  resetBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    filterSelect.value = 'all';
+  search.addEventListener('input', function(){ filterAndPaginate(true); });
+  filter.addEventListener('change', function(){ filterAndPaginate(true); });
+  moreBtn.addEventListener('click', function(){ currentPage++; filterAndPaginate(false); });
+
+  resetBtn.addEventListener('click', function(){
+    search.value = '';
+    filter.value = 'all';
     filterAndPaginate(true);
-    searchInput.focus();
+    search.focus();
   });
 
-  loadMoreBtn.addEventListener('click', () => {
-    currentPage++;
-    filterAndPaginate(false);
+  bookmarkBtn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    showToast('Добавьте в закладки: ' + (isMac ? '⌘ + D' : 'Ctrl + D'));
+    try { if(window.ym) window.ym(105817342, 'reachGoal', 'hub_bookmark'); } catch(e){}
   });
 
-  // Закладки
-  document.getElementById('bookmark-btn').addEventListener('click', () => {
-    const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-    showToast(`Добавьте в закладки: ${isMac ? '⌘ + D' : 'Ctrl + D'}`);
-    try { if (window.ym) window.ym(105817342, "reachGoal", "hub_bookmark"); } catch(e){}
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var codeEl = t.closest('.code');
+    if(!codeEl) return;
+    var text = codeEl.textContent || '';
+    var done = function(){
+      showToast('Код скопирован в буфер обмена');
+      try { if(window.ym) window.ym(105817342, 'reachGoal', 'hub_copy_code'); } catch(e){}
+    };
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ showToast('Не удалось скопировать'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ showToast('Не удалось скопировать'); }
+      finally { document.body.removeChild(ta); }
+    }
   });
 
-  // Копирование кода
-  document.querySelectorAll('.code').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
-        showToast('Код скопирован в буфер обмена');
-        try { if (window.ym) window.ym(105817342, "reachGoal", "hub_copy_code"); } catch(e){}
-      });
-    });
-    el.title = "Нажмите, чтобы скопировать код";
-  });
-
-  // Скролл-кнопки
-  function checkScroll() {
-    const scrollY = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    scrollBtns.classList.toggle('visible', scrollY > 300 || scrollY < maxScroll - 300);
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollWrap.classList.toggle('show', y > 300 || y < max - 300);
   }
-  window.addEventListener('scroll', checkScroll, { passive: true });
-  window.addEventListener('resize', checkScroll);
-  
-  document.getElementById('scroll-up').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  document.getElementById('scroll-down').addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }));
+  window.addEventListener('scroll', onScroll, { passive: true });
+  upBtn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  downBtn.addEventListener('click', function(){ window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); });
 
-  // Инициализация
-  filterAndPaginate(true);
-  checkScroll();
+  recountCategories();
+  filterAndPaginate(false);
+  onScroll();
 })();
 </script>
-
 </body>
 </html>
