@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Классик — общероссийские классификаторы и открытые данные</title>
-<meta name="description" content="Единая витрина 14 общероссийских классификаторов (ОКПД2, ОКВЭД2, ОКЕИ, ОКТМО и др.), 28 справочников на основе открытых данных и 27 реестров Банка России. Переход по коду и названию.">
+<title>Центральный Хаб «Классик» — навигация по справочникам</title>
+<meta name="description" content="Единая навигация по 69 справочникам экосистемы «Классик»: 14 классификаторов, 28 наборов открытых данных и 27 реестров Банка России.">
 <link rel="canonical" href="https://prog815.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
@@ -13,193 +13,146 @@
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Экосистема «Классик»">
-<meta property="og:title" content="Классик — общероссийские классификаторы и открытые данные">
-<meta property="og:description" content="14 общероссийских классификаторов, 28 справочников на основе открытых данных и 27 реестров Банка России в одном месте.">
+<meta property="og:title" content="Центральный Хаб «Классик»">
+<meta property="og:description" content="Навигация по 69 справочникам: классификаторы, открытые данные и реестры Банка России.">
 <meta property="og:url" content="https://prog815.github.io/">
 <meta property="og:locale" content="ru_RU">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Классик — общероссийские классификаторы и открытые данные">
-<meta name="twitter:description" content="14 общероссийских классификаторов, 28 справочников на основе открытых данных и 27 реестров Банка России в одном месте.">
+<meta name="twitter:title" content="Центральный Хаб «Классик»">
+<meta name="twitter:description" content="Навигация по 69 справочникам экосистемы «Классик».">
 
 <link rel="icon" href="https://prog815.github.io/favicon.svg?v=1.0.0" type="image/svg+xml">
 
 <style>
   :root{
-    --bg:#f5f7fb;
-    --bg-blur:rgba(245,247,251,.85);
-    --bg-grad:radial-gradient(1100px 600px at 15% -10%, #dbeafe 0%, transparent 60%),
-              radial-gradient(900px 500px at 90% 0%, #ede9fe 0%, transparent 55%);
-    --card:#ffffff;
-    --chip:#f1f5f9;
-    --text:#0f172a;
-    --muted:#5b6b7f;
-    --border:#e2e8f0;
-    --accent:#2563eb;
-    --accent-soft:#eff6ff;
-    --accent-ring:rgba(37,99,235,.25);
-    --accent-2:#7c3aed;
-    --warn:#b45309;
+    --bg:#f5f7fb; --bg-blur:rgba(245,247,251,.85);
+    --bg-grad:radial-gradient(1100px 600px at 15% -10%, #dbeafe 0%, transparent 60%), radial-gradient(900px 500px at 90% 0%, #ede9fe 0%, transparent 55%);
+    --card:#ffffff; --chip:#f1f5f9; --text:#0f172a; --muted:#5b6b7f; --border:#e2e8f0;
+    --accent:#2563eb; --accent-soft:#eff6ff; --accent-ring:rgba(37,99,235,.25);
+    --accent-2:#7c3aed; --accent-2-soft:#f5f3ff;
+    --warn:#b45309; --warn-soft:#fff7ed;
     --shadow:0 1px 2px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.06);
-    --radius:16px;
+    --radius:12px;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#0b1120; --bg-blur:rgba(11,17,32,.85); --card:#111a2c; --chip:rgba(148,163,184,.12);
       --text:#e6edf7; --muted:#94a3b8; --border:#1e293b;
       --accent:#60a5fa; --accent-soft:rgba(96,165,250,.12); --accent-ring:rgba(96,165,250,.35);
-      --accent-2:#a78bfa; --warn:#fbbf24;
-      --bg-grad:radial-gradient(900px 500px at 15% -10%, rgba(37,99,235,.18), transparent 60%),
-                radial-gradient(800px 400px at 90% 0%, rgba(124,58,237,.16), transparent 55%);
+      --accent-2:#a78bfa; --accent-2-soft:rgba(167,139,250,.12);
+      --warn:#fbbf24; --warn-soft:rgba(251,191,36,.12);
+      --bg-grad:radial-gradient(900px 500px at 15% -10%, rgba(37,99,235,.18), transparent 60%), radial-gradient(800px 400px at 90% 0%, rgba(124,58,237,.16), transparent 55%);
       --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
     }
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; line-height:1.5;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
-    color:var(--text); background-color:var(--bg); background-image:var(--bg-grad);
-    background-attachment:fixed; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{width:min(1180px,100% - 32px); margin-inline:auto}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0; line-height:1.5; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--text); background-color:var(--bg); background-image:var(--bg-grad); background-attachment:fixed; -webkit-font-smoothing:antialiased;}
+  .wrap{width:min(800px,100% - 32px); margin-inline:auto} /* Узкая колонка как в справочниках */
   a{color:inherit}
-
-  /* Skip link */
   .skip{position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden}
-  .skip:focus{left:8px; top:8px; width:auto; height:auto; padding:10px 14px; z-index:100;
-    background:var(--card); color:var(--text); border:1px solid var(--accent); border-radius:10px; text-decoration:none}
+  .skip:focus{left:8px; top:8px; width:auto; height:auto; padding:10px 14px; z-index:100; background:var(--card); color:var(--text); border:1px solid var(--accent); border-radius:10px; text-decoration:none}
 
   /* Hero */
-  .hero{padding:56px 0 8px}
-  .brand{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.08em;
-    text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:6px 12px; border-radius:999px}
-  h1{font-size:clamp(28px,5vw,44px); line-height:1.1; letter-spacing:-.02em; margin:16px 0 12px}
-  .lead{max-width:64ch; margin:0; font-size:17px; color:var(--muted)}
-  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; padding:0; list-style:none}
-  .stat{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 14px;
-    font-size:13px; color:var(--muted); box-shadow:var(--shadow)}
-  .stat b{display:block; font-size:19px; color:var(--text); line-height:1.2}
+  .hero{padding:48px 0 24px; display:flex; flex-direction:column; gap:16px}
+  .brand{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:6px 12px; border-radius:999px; width:fit-content}
+  h1{font-size:clamp(28px,5vw,36px); line-height:1.1; letter-spacing:-.02em; margin:0}
+  .lead{margin:0; font-size:16px; color:var(--muted); max-width:60ch}
+  .hero-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; font-size:14px; font-weight:600; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; text-decoration:none; transition:all .15s}
+  .btn:hover{border-color:var(--accent); color:var(--accent)}
+  .btn:focus-visible{outline:2px solid var(--accent-ring); outline-offset:2px}
+  .btn--primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .btn--primary:hover{background:#1d4ed8; border-color:#1d4ed8; color:#fff}
 
-  /* Section nav (sticky, 3 раздела) */
-  .sectionnav{
-    position:sticky; top:0; z-index:10;
-    margin-top:20px;
-    background:var(--bg-blur);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-  }
-  .sectionnav ul{
-    display:flex; flex-wrap:wrap; gap:4px;
-    margin:0; padding:10px 0; list-style:none;
-  }
-  .sectionnav li{flex:0 0 auto}
-  .sectionnav__link{
-    display:inline-flex; align-items:center; gap:8px;
-    padding:7px 14px; border-radius:999px;
-    font-size:14px; font-weight:600;
-    color:var(--muted); text-decoration:none;
-    white-space:nowrap;
-    transition:color .15s ease, background-color .15s ease;
-  }
-  .sectionnav__link:hover{color:var(--text); background:var(--chip)}
-  .sectionnav__link:focus-visible{outline:2px solid var(--accent-ring); outline-offset:2px}
-  .sectionnav__link.is-active{color:var(--accent); background:var(--accent-soft)}
-  .sectionnav__count{
-    font-size:12px; font-weight:600;
-    color:inherit; opacity:.65;
-    font-variant-numeric:tabular-nums;
-  }
+  /* Stats */
+  .stats-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:8px}
+  .stat-box{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center}
+  .stat-box b{display:block; font-size:22px; color:var(--accent); line-height:1.2}
+  .stat-box span{font-size:12px; color:var(--muted)}
 
-  /* Sections & cards */
-  section{margin-top:34px}
-  section[id]{scroll-margin-top:64px}
-  h2{display:flex; align-items:center; gap:10px; font-size:20px; margin:0 0 14px; letter-spacing:-.01em}
-  .hcount{font-size:12px; font-weight:600; color:var(--muted); background:var(--card);
-    border:1px solid var(--border); border-radius:999px; padding:3px 9px}
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px}
+  /* Controls */
+  .controls{display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 16px; position:sticky; top:0; z-index:20; background:var(--bg-blur); backdrop-filter:blur(12px); padding:12px 0; border-bottom:1px solid var(--border)}
+  .controls input, .controls select{flex:1 1 200px; padding:10px 14px; font-size:15px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--text); outline:none}
+  .controls input:focus, .controls select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring)}
+  .controls .btn-reset{display:none; align-items:center; gap:6px; padding:10px 14px; font-size:14px; font-weight:600; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--muted); cursor:pointer}
+  .controls .btn-reset.visible{display:inline-flex}
+  .controls .btn-reset:hover{color:var(--warn); border-color:var(--warn)}
 
-  .card{position:relative; display:flex; flex-direction:column; gap:8px; padding:18px;
-    background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
-    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-    scroll-margin-top:80px}
-  .card:hover{transform:translateY(-3px); border-color:var(--accent); box-shadow:0 12px 28px var(--accent-ring)}
-  .card:focus-within{outline:3px solid var(--accent-ring); outline-offset:2px}
-  .card--soon{opacity:.72}
-  .card--soon:hover{transform:none; border-color:var(--border); box-shadow:var(--shadow)}
+  /* Results & Pagination */
+  .results-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:14px; color:var(--muted)}
+  .results-header b{color:var(--text)}
+  
+  .card{position:relative; display:flex; flex-direction:column; gap:10px; padding:20px; background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:16px; transition:transform .15s, border-color .15s}
+  .card[data-category="opendata"]{border-left-color:var(--accent-2)}
+  .card[data-category="cbr"]{border-left-color:var(--warn)}
+  .card:hover{transform:translateY(-2px); border-color:var(--accent)}
+  .card[hidden]{display:none !important} /* Для пагинации и фильтрации */
 
-  .card__top{display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em;
-    color:var(--accent); background:var(--accent-soft); padding:6px 10px; border-radius:8px}
-  .badge{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);
-    border:1px solid var(--border); border-radius:999px; padding:4px 8px; white-space:nowrap}
-  .badge--opendata{color:var(--accent-2); border-color:currentColor}
-  .badge--soon{color:var(--warn); border-color:currentColor}
+  .card__top{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .code{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--accent); background:var(--accent-soft); padding:4px 10px; border-radius:6px; cursor:pointer; transition:background .15s}
+  .code:hover{background:var(--accent); color:#fff}
+  .badge{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:3px 8px; font-weight:600}
+  .badge--opendata{color:var(--accent-2); border-color:var(--accent-2); background:var(--accent-2-soft)}
+  .badge--cbr{color:var(--warn); border-color:var(--warn); background:var(--warn-soft)}
 
-  .card h3{margin:4px 0 0; font-size:17px; line-height:1.3}
-  .card h3 a{text-decoration:none; color:inherit; outline:none}
-  .card h3 a::after{content:""; position:absolute; inset:0; border-radius:var(--radius)}
-  .card h3 a:focus-visible::after{outline:3px solid var(--accent-ring); outline-offset:2px}
-  .card p{margin:0; font-size:14px; color:var(--muted)}
-
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin:auto 0 0; padding:12px 0 0; list-style:none}
+  .card h3{margin:0; font-size:18px; line-height:1.3}
+  .card h3 a{text-decoration:none; color:var(--text); font-weight:700}
+  .card h3 a:hover{color:var(--accent)}
+  .card .desc{margin:0; font-size:14px; color:var(--muted); line-height:1.5}
+  
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; padding:0; list-style:none}
   .tags li{font-size:12px; color:var(--muted); background:var(--chip); border-radius:6px; padding:3px 8px}
 
-  /* Footer (3 rows) */
-  .footer{margin-top:56px; padding:22px 0; background:var(--card); border-top:1px solid var(--border)}
-  .footer__row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 22px;
-    margin:0; padding:0; list-style:none}
-  .footer__row + .footer__row{margin-top:14px; padding-top:14px; border-top:1px solid var(--border)}
+  .load-more-wrap{text-align:center; margin:32px 0}
+  .no-result{text-align:center; padding:48px 20px; color:var(--muted); font-size:15px; display:none}
+  .no-result.visible{display:block}
+
+  /* Footer */
+  .footer{margin-top:64px; padding:32px 0; background:var(--card); border-top:1px solid var(--border)}
+  .footer__row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:0; padding:0; list-style:none}
+  .footer__row + .footer__row{margin-top:16px; padding-top:16px; border-top:1px solid var(--border)}
   .footer a{font-size:14px; color:var(--muted); text-decoration:none}
   .footer a:hover{color:var(--accent)}
-  .footer__meta{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--muted)}
+  .footer__contacts{justify-content:center; gap:8px 20px}
+  .footer__meta{justify-content:center; font-size:13px; color:var(--muted); gap:6px 16px}
 
-  .footer__contacts{justify-content:flex-start; gap:8px 20px}
-  .footer__contacts .footer__label{font-size:13px; color:var(--muted); font-weight:500}
-  .footer__contacts a{display:inline-flex; align-items:center; gap:4px}
-  .footer__contacts a:focus-visible{outline:2px solid var(--accent-ring); outline-offset:2px; border-radius:4px}
+  /* Scroll Buttons */
+  .scroll-btns{position:fixed; bottom:24px; right:24px; display:flex; flex-direction:column; gap:8px; z-index:50; opacity:0; pointer-events:none; transition:opacity .2s}
+  .scroll-btns.visible{opacity:1; pointer-events:auto}
+  .scroll-btn{width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow); font-size:18px}
+  .scroll-btn:hover{background:var(--accent); color:#fff; border-color:var(--accent)}
+
+  /* Toast */
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--text); color:var(--bg); padding:10px 20px; border-radius:10px; font-size:14px; font-weight:500; z-index:100; transition:transform .3s cubic-bezier(.4,0,.2,1); pointer-events:none}
+  .toast.show{transform:translateX(-50%) translateY(0)}
 
   @media (max-width:640px){
-    .hero{padding-top:36px}
-    .sectionnav ul{
-      flex-wrap:nowrap;
-      overflow-x:auto;
-      overflow-y:hidden;
-      -webkit-overflow-scrolling:touch;
-      scroll-snap-type:x proximity;
-      scrollbar-width:none;
-    }
-    .sectionnav ul::-webkit-scrollbar{display:none}
-    .sectionnav li{scroll-snap-align:start}
+    .hero{padding-top:32px}
+    .controls{flex-direction:column}
+    .controls input, .controls select, .controls .btn-reset{width:100%; flex:1 1 100%}
   }
 </style>
 
-<!-- Yandex.Metrika counter -->
+<!-- Yandex.Metrika -->
 <script>
   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
   m[i].l=1*new Date();
   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-  ym(105817342, "init", {
-    clickmap: true,
-    trackLinks: true,
-    accurateTrackBounce: true
-  });
+  ym(105817342, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true });
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/105817342" style="position:absolute; left:-9999px;" alt=""></div></noscript>
-<!-- /Yandex.Metrika counter -->
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SM54ENZHYS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-SM54ENZHYS');
+  gtag('js', new Date()); gtag('config', 'G-SM54ENZHYS');
 </script>
-<!-- /Google tag -->
 
 <!-- Structured data -->
 <script type="application/ld+json">
@@ -208,8 +161,8 @@
   "@type": "CollectionPage",
   "@id": "https://prog815.github.io/#page",
   "url": "https://prog815.github.io/",
-  "name": "Классик — общероссийские классификаторы и открытые данные",
-  "description": "Единая витрина 14 общероссийских классификаторов, 28 справочников на основе открытых данных и 27 реестров Банка России.",
+  "name": "Центральный Хаб «Классик»",
+  "description": "Единая навигация по 69 справочникам экосистемы «Классик».",
   "inLanguage": "ru",
   "author": {
     "@type": "Person",
@@ -219,7 +172,7 @@
       "https://max.ru/channel_prog815",
       "https://www.linkedin.com/in/eavprog/",
       "https://x.com/EninAleksey"
-    ]
+      ]
   },
   "isPartOf": {
     "@type": "WebSite",
@@ -231,75 +184,75 @@
     "@type": "ItemList",
     "numberOfItems": 69,
     "itemListElement": [
-      {"@type":"ListItem","position":1,"name":"ОКПД2 — Продукция по видам экономической деятельности","url":"https://prog815.github.io/okpd2/"},
-      {"@type":"ListItem","position":2,"name":"ПП 1875 — Национальный режим в закупках","url":"https://prog815.github.io/okpd2-pp1875/"},
-      {"@type":"ListItem","position":3,"name":"ОКЕИ — Единицы измерения","url":"https://prog815.github.io/okei/"},
-      {"@type":"ListItem","position":4,"name":"ОКВЭД2 — Виды экономической деятельности","url":"https://prog815.github.io/okved2/"},
-      {"@type":"ListItem","position":5,"name":"ОКОПФ — Организационно-правовые формы","url":"https://prog815.github.io/okopf/"},
-      {"@type":"ListItem","position":6,"name":"ОКФС — Формы собственности","url":"https://prog815.github.io/okfs/"},
-      {"@type":"ListItem","position":7,"name":"ОКОГУ — Органы государственной власти и управления","url":"https://prog815.github.io/okogu/"},
-      {"@type":"ListItem","position":8,"name":"ОКТМО — Территории муниципальных образований","url":"https://prog815.github.io/oktmo/"},
-      {"@type":"ListItem","position":9,"name":"ОКАТО — Объекты административно-территориального деления","url":"https://prog815.github.io/okato/"},
-      {"@type":"ListItem","position":10,"name":"ОКОФ — Основные фонды","url":"https://prog815.github.io/okof/"},
-      {"@type":"ListItem","position":11,"name":"ОКЗ — Занятия","url":"https://prog815.github.io/okz/"},
-      {"@type":"ListItem","position":12,"name":"ОКСО — Специальности по образованию","url":"https://prog815.github.io/okso/"},
-      {"@type":"ListItem","position":13,"name":"ОКВ — Валюты","url":"https://prog815.github.io/okv/"},
-      {"@type":"ListItem","position":14,"name":"ОКСМ — Страны мира","url":"https://prog815.github.io/oksm/"},
-      {"@type":"ListItem","position":15,"name":"Минюст — Перечень нежелательных организаций","url":"https://prog815.github.io/minjust-unwanted/"},
-      {"@type":"ListItem","position":16,"name":"Минюст — Федеральный список экстремистских материалов","url":"https://prog815.github.io/extremist-materials/"},
-      {"@type":"ListItem","position":17,"name":"Реестр резидентов ТОР Оренбургской области","url":"https://prog815.github.io/tor-residents/"},
-      {"@type":"ListItem","position":18,"name":"Перечень территориальных органов Ростехнадзора","url":"https://prog815.github.io/rostekhnadzor-territorial-organs/"},
-      {"@type":"ListItem","position":19,"name":"Перечень территориальных органов МИД России","url":"https://prog815.github.io/mid-territorial-organs/"},
-      {"@type":"ListItem","position":20,"name":"Сведения из реестра адвокатов субъектов РФ","url":"https://prog815.github.io/advocates-registry/"},
-      {"@type":"ListItem","position":21,"name":"Реестр НКО — исполнителей общественно полезных услуг","url":"https://prog815.github.io/nko-opo/"},
-      {"@type":"ListItem","position":22,"name":"Реестр лицензий на деятельность по технической защите конфиденциальной информации","url":"https://prog815.github.io/fstec-licenses/"},
-      {"@type":"ListItem","position":23,"name":"Реестр лицензий на деятельность по разработке и производству средств защиты конфиденциальной информации","url":"https://prog815.github.io/fstec-szki/"},
-      {"@type":"ListItem","position":24,"name":"Государственный реестр сертифицированных средств защиты информации","url":"https://prog815.github.io/fstec-szi/"},
-      {"@type":"ListItem","position":25,"name":"Сведения из Реестра саморегулируемых организаций","url":"https://prog815.github.io/sro-registry/"},
-      {"@type":"ListItem","position":26,"name":"Список зарегистрированных политических партий","url":"https://prog815.github.io/political-parties/"},
-      {"@type":"ListItem","position":27,"name":"Государственный реестр экспертов-техников","url":"https://prog815.github.io/expert-technicians/"},
-      {"@type":"ListItem","position":28,"name":"Реестр филиалов и представительств иностранных НКО","url":"https://prog815.github.io/foreign-ngo-branches/"},
-      {"@type":"ListItem","position":29,"name":"Реестр адвокатов иностранных государств","url":"https://prog815.github.io/foreign-advocates/"},
-      {"@type":"ListItem","position":30,"name":"Реестр лицензий в области связи","url":"https://prog815.github.io/licenses-comm/"},
-      {"@type":"ListItem","position":31,"name":"Информация о предоставлении лицензий в сфере связи","url":"https://prog815.github.io/svyaz-licenses/"},
-      {"@type":"ListItem","position":32,"name":"Реестр разрешений на распространение зарубежных периодических изданий","url":"https://prog815.github.io/foreign-periodicals/"},
-      {"@type":"ListItem","position":33,"name":"Реестр РЭС и ВЧУ, разрешённых для ввоза на территорию РФ","url":"https://prog815.github.io/res-vchu/"},
-      {"@type":"ListItem","position":34,"name":"Организации, имеющие лицензию на осуществление частной детективной (сыскной) деятельности","url":"https://prog815.github.io/private-detectives/"},
+      {"@type":"ListItem","position":1,"name":"Операторы сервиса рассрочки","url":"https://prog815.github.io/installment-operators-registry/"},
+      {"@type":"ListItem","position":2,"name":"Операторы информационных систем выпуска ЦФА","url":"https://prog815.github.io/cfa-ois-registry/"},
+      {"@type":"ListItem","position":3,"name":"Реестр жилищных накопительных кооперативов (ЖНК)","url":"https://prog815.github.io/zhnk-registry/"},
+      {"@type":"ListItem","position":4,"name":"Государственный реестр бюро кредитных историй","url":"https://prog815.github.io/bki-registry/"},
+      {"@type":"ListItem","position":5,"name":"Реестр лицензий регистраторов рынка ценных бумаг","url":"https://prog815.github.io/registrars-registry/"},
+      {"@type":"ListItem","position":6,"name":"Реестр аудиторских организаций на финансовом рынке","url":"https://prog815.github.io/aofr-registry/"},
+      {"@type":"ListItem","position":7,"name":"Реестр представительств иностранных кредитных организаций","url":"https://prog815.github.io/foreign-bank-offices-registry/"},
+      {"@type":"ListItem","position":8,"name":"Список представителей владельцев облигаций","url":"https://prog815.github.io/bondholder-representatives-registry/"},
+      {"@type":"ListItem","position":9,"name":"Перечень операторов электронных денежных средств","url":"https://prog815.github.io/e-money-operators-registry/"},
+      {"@type":"ListItem","position":10,"name":"Перечень банковских платёжных агентов — платёжных агрегаторов","url":"https://prog815.github.io/bank-payment-agents-registry/"},
+      {"@type":"ListItem","position":11,"name":"Реестр лицензий на управление ценными бумагами","url":"https://prog815.github.io/securities-management-registry/"},
+      {"@type":"ListItem","position":12,"name":"Реестр лицензий депозитариев","url":"https://prog815.github.io/depositaries-registry/"},
+      {"@type":"ListItem","position":13,"name":"Реестр аннулированных лицензий профессиональных участников рынка ценных бумаг","url":"https://prog815.github.io/revoked-licenses-registry/"},
+      {"@type":"ListItem","position":14,"name":"Реестр операторов платёжных систем","url":"https://prog815.github.io/payment-systems-registry/"},
+      {"@type":"ListItem","position":15,"name":"Государственный реестр кредитных потребительских кооперативов (КПК)","url":"https://prog815.github.io/kpk-registry/"},
+      {"@type":"ListItem","position":16,"name":"Реестр операторов инвестиционных платформ","url":"https://prog815.github.io/invest-platforms-registry/"},
+      {"@type":"ListItem","position":17,"name":"Реестр операторов по приёму платежей","url":"https://prog815.github.io/payment-acceptance-registry/"},
+      {"@type":"ListItem","position":18,"name":"Реестр лицензий брокеров","url":"https://prog815.github.io/brokers-registry/"},
+      {"@type":"ListItem","position":19,"name":"Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)","url":"https://prog815.github.io/skpk-registry/"},
+      {"@type":"ListItem","position":20,"name":"Реестр лицензий негосударственных пенсионных фондов","url":"https://prog815.github.io/npf-licenses-registry/"},
+      {"@type":"ListItem","position":21,"name":"Реестр лицензий специализированных депозитариев","url":"https://prog815.github.io/specdepositaries-registry/"},
+      {"@type":"ListItem","position":22,"name":"Реестр лицензий управляющих компаний","url":"https://prog815.github.io/uk-licenses-registry/"},
+      {"@type":"ListItem","position":23,"name":"Единый реестр инвестиционных советников","url":"https://prog815.github.io/invest-advisers-registry/"},
+      {"@type":"ListItem","position":24,"name":"Государственный реестр ломбардов","url":"https://prog815.github.io/lombard-registry/"},
+      {"@type":"ListItem","position":25,"name":"Государственный реестр микрофинансовых организаций","url":"https://prog815.github.io/mfo-registry/"},
+      {"@type":"ListItem","position":26,"name":"Реестр субъектов страхового дела","url":"https://prog815.github.io/ssd-registry/"},
+      {"@type":"ListItem","position":27,"name":"Реестр паевых инвестиционных фондов (ПИФ)","url":"https://prog815.github.io/pif-registry/"},
+      {"@type":"ListItem","position":28,"name":"Реестр организаторов распространения информации в сети «Интернет»","url":"https://prog815.github.io/ori/"},
+      {"@type":"ListItem","position":29,"name":"Реестр таможенных представителей","url":"https://prog815.github.io/customs-representatives/"},
+      {"@type":"ListItem","position":30,"name":"Таможенный реестр объектов интеллектуальной собственности","url":"https://prog815.github.io/trois/"},
+      {"@type":"ListItem","position":31,"name":"Реестр владельцев складов временного хранения","url":"https://prog815.github.io/svh/"},
+      {"@type":"ListItem","position":32,"name":"Сведения, содержащиеся в реестре нотариусов и лиц, сдавших квалификационный экзамен","url":"https://prog815.github.io/notaries/"},
+      {"@type":"ListItem","position":33,"name":"Организации, имеющие лицензии на осуществление деятельности по хранению и торговле гражданским и служебным оружием, патронами","url":"https://prog815.github.io/weapons-licenses/"},
+      {"@type":"ListItem","position":34,"name":"Организации с приостановленными лицензиями (алкоголь)","url":"https://prog815.github.io/alcohol-suspensions/"},
       {"@type":"ListItem","position":35,"name":"Организации, имеющие лицензию на осуществление частной охранной деятельности","url":"https://prog815.github.io/private-security/"},
-      {"@type":"ListItem","position":36,"name":"Организации с приостановленными лицензиями (алкоголь)","url":"https://prog815.github.io/alcohol-suspensions/"},
-      {"@type":"ListItem","position":37,"name":"Организации, имеющие лицензии на осуществление деятельности по хранению и торговле гражданским и служебным оружием, патронами","url":"https://prog815.github.io/weapons-licenses/"},
-      {"@type":"ListItem","position":38,"name":"Сведения, содержащиеся в реестре нотариусов и лиц, сдавших квалификационный экзамен","url":"https://prog815.github.io/notaries/"},
-      {"@type":"ListItem","position":39,"name":"Реестр владельцев складов временного хранения","url":"https://prog815.github.io/svh/"},
-      {"@type":"ListItem","position":40,"name":"Таможенный реестр объектов интеллектуальной собственности","url":"https://prog815.github.io/trois/"},
-      {"@type":"ListItem","position":41,"name":"Реестр таможенных представителей","url":"https://prog815.github.io/customs-representatives/"},
-      {"@type":"ListItem","position":42,"name":"Реестр организаторов распространения информации в сети «Интернет»","url":"https://prog815.github.io/ori/"},
-      {"@type":"ListItem","position":43,"name":"Реестр паевых инвестиционных фондов (ПИФ)","url":"https://prog815.github.io/pif-registry/"},
-      {"@type":"ListItem","position":44,"name":"Реестр субъектов страхового дела (ССД)","url":"https://prog815.github.io/ssd-registry/"},
-      {"@type":"ListItem","position":45,"name":"Государственный реестр микрофинансовых организаций (МФО)","url":"https://prog815.github.io/mfo-registry/"},
-      {"@type":"ListItem","position":46,"name":"Государственный реестр ломбардов","url":"https://prog815.github.io/lombard-registry/"},
-      {"@type":"ListItem","position":47,"name":"Единый реестр инвестиционных советников","url":"https://prog815.github.io/invest-advisers-registry/"},
-      {"@type":"ListItem","position":48,"name":"Реестр лицензий управляющих компаний","url":"https://prog815.github.io/uk-licenses-registry/"},
-      {"@type":"ListItem","position":49,"name":"Реестр лицензий специализированных депозитариев","url":"https://prog815.github.io/specdepositaries-registry/"},
-      {"@type":"ListItem","position":50,"name":"Реестр лицензий негосударственных пенсионных фондов","url":"https://prog815.github.io/npf-licenses-registry/"},
-      {"@type":"ListItem","position":51,"name":"Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)","url":"https://prog815.github.io/skpk-registry/"},
-      {"@type":"ListItem","position":52,"name":"Реестр лицензий брокеров","url":"https://prog815.github.io/brokers-registry/"},
-      {"@type":"ListItem","position":53,"name":"Реестр операторов по приёму платежей","url":"https://prog815.github.io/payment-acceptance-registry/"},
-      {"@type":"ListItem","position":54,"name":"Реестр операторов инвестиционных платформ","url":"https://prog815.github.io/invest-platforms-registry/"},
-      {"@type":"ListItem","position":55,"name":"Государственный реестр кредитных потребительских кооперативов (КПК)","url":"https://prog815.github.io/kpk-registry/"},
-      {"@type":"ListItem","position":56,"name":"Реестр операторов платёжных систем (ОПС)","url":"https://prog815.github.io/payment-systems-registry/"},
-      {"@type":"ListItem","position":57,"name":"Реестр аннулированных лицензий профессиональных участников рынка ценных бумаг","url":"https://prog815.github.io/revoked-licenses-registry/"},
-      {"@type":"ListItem","position":58,"name":"Реестр лицензий депозитариев","url":"https://prog815.github.io/depositaries-registry/"},
-      {"@type":"ListItem","position":59,"name":"Реестр лицензий на управление ценными бумагами","url":"https://prog815.github.io/securities-management-registry/"},
-      {"@type":"ListItem","position":60,"name":"Перечень банковских платёжных агентов — платёжных агрегаторов","url":"https://prog815.github.io/bank-payment-agents-registry/"},
-      {"@type":"ListItem","position":61,"name":"Перечень операторов электронных денежных средств","url":"https://prog815.github.io/e-money-operators-registry/"},
-      {"@type":"ListItem","position":62,"name":"Список представителей владельцев облигаций","url":"https://prog815.github.io/bondholder-representatives-registry/"},
-      {"@type":"ListItem","position":63,"name":"Реестр представительств иностранных кредитных организаций","url":"https://prog815.github.io/foreign-bank-offices-registry/"},
-      {"@type":"ListItem","position":64,"name":"Реестр аудиторских организаций на финансовом рынке","url":"https://prog815.github.io/aofr-registry/"},
-      {"@type":"ListItem","position":65,"name":"Реестр лицензий регистраторов рынка ценных бумаг","url":"https://prog815.github.io/registrars-registry/"},
-      {"@type":"ListItem","position":66,"name":"Государственный реестр бюро кредитных историй (БКИ)","url":"https://prog815.github.io/bki-registry/"},
-      {"@type":"ListItem","position":67,"name":"Реестр жилищных накопительных кооперативов (ЖНК)","url":"https://prog815.github.io/zhnk-registry/"},
-      {"@type":"ListItem","position":68,"name":"Операторы информационных систем выпуска ЦФА","url":"https://prog815.github.io/cfa-ois-registry/"},
-      {"@type":"ListItem","position":69,"name":"Операторы сервиса рассрочки","url":"https://prog815.github.io/installment-operators-registry/"}
+      {"@type":"ListItem","position":36,"name":"Организации, имеющие лицензию на осуществление частной детективной (сыскной) деятельности","url":"https://prog815.github.io/private-detectives/"},
+      {"@type":"ListItem","position":37,"name":"Реестр РЭС и ВЧУ, разрешённых для ввоза на территорию РФ","url":"https://prog815.github.io/res-vchu/"},
+      {"@type":"ListItem","position":38,"name":"Реестр разрешений на распространение зарубежных периодических изданий","url":"https://prog815.github.io/foreign-periodicals/"},
+      {"@type":"ListItem","position":39,"name":"Информация о предоставлении лицензий в сфере связи","url":"https://prog815.github.io/svyaz-licenses/"},
+      {"@type":"ListItem","position":40,"name":"Реестр лицензий в области связи","url":"https://prog815.github.io/licenses-comm/"},
+      {"@type":"ListItem","position":41,"name":"Реестр адвокатов иностранных государств","url":"https://prog815.github.io/foreign-advocates/"},
+      {"@type":"ListItem","position":42,"name":"Реестр филиалов и представительств иностранных НКО","url":"https://prog815.github.io/foreign-ngo-branches/"},
+      {"@type":"ListItem","position":43,"name":"Государственный реестр экспертов-техников","url":"https://prog815.github.io/expert-technicians/"},
+      {"@type":"ListItem","position":44,"name":"Список зарегистрированных политических партий","url":"https://prog815.github.io/political-parties/"},
+      {"@type":"ListItem","position":45,"name":"Сведения из Реестра саморегулируемых организаций","url":"https://prog815.github.io/sro-registry/"},
+      {"@type":"ListItem","position":46,"name":"Государственный реестр сертифицированных средств защиты информации","url":"https://prog815.github.io/fstec-szi/"},
+      {"@type":"ListItem","position":47,"name":"Реестр лицензий на деятельность по разработке и производству средств защиты конфиденциальной информации","url":"https://prog815.github.io/fstec-szki/"},
+      {"@type":"ListItem","position":48,"name":"Реестр лицензий ФСТЭК России (ТЗКИ)","url":"https://prog815.github.io/fstec-licenses/"},
+      {"@type":"ListItem","position":49,"name":"Реестр НКО — исполнителей общественно полезных услуг","url":"https://prog815.github.io/nko-opo/"},
+      {"@type":"ListItem","position":50,"name":"Сведения из реестра адвокатов субъектов РФ","url":"https://prog815.github.io/advocates-registry/"},
+      {"@type":"ListItem","position":51,"name":"Территориальные органы МИД России","url":"https://prog815.github.io/mid-territorial-organs/"},
+      {"@type":"ListItem","position":52,"name":"Территориальные органы Ростехнадзора","url":"https://prog815.github.io/rostekhnadzor-territorial-organs/"},
+      {"@type":"ListItem","position":53,"name":"Реестр резидентов ТОР Оренбургской области","url":"https://prog815.github.io/tor-residents/"},
+      {"@type":"ListItem","position":54,"name":"Федеральный список экстремистских материалов","url":"https://prog815.github.io/extremist-materials/"},
+      {"@type":"ListItem","position":55,"name":"Перечень нежелательных организаций","url":"https://prog815.github.io/minjust-unwanted/"},
+      {"@type":"ListItem","position":56,"name":"Страны мира","url":"https://prog815.github.io/oksm/"},
+      {"@type":"ListItem","position":57,"name":"Валюты","url":"https://prog815.github.io/okv/"},
+      {"@type":"ListItem","position":58,"name":"Специальности по образованию","url":"https://prog815.github.io/okso/"},
+      {"@type":"ListItem","position":59,"name":"Занятия","url":"https://prog815.github.io/okz/"},
+      {"@type":"ListItem","position":60,"name":"Основные фонды","url":"https://prog815.github.io/okof/"},
+      {"@type":"ListItem","position":61,"name":"Объекты административно-территориального деления","url":"https://prog815.github.io/okato/"},
+      {"@type":"ListItem","position":62,"name":"Территории муниципальных образований","url":"https://prog815.github.io/oktmo/"},
+      {"@type":"ListItem","position":63,"name":"Органы государственной власти и управления","url":"https://prog815.github.io/okogu/"},
+      {"@type":"ListItem","position":64,"name":"Формы собственности","url":"https://prog815.github.io/okfs/"},
+      {"@type":"ListItem","position":65,"name":"Организационно-правовые формы","url":"https://prog815.github.io/okopf/"},
+      {"@type":"ListItem","position":66,"name":"Виды экономической деятельности","url":"https://prog815.github.io/okved2/"},
+      {"@type":"ListItem","position":67,"name":"Единицы измерения","url":"https://prog815.github.io/okei/"},
+      {"@type":"ListItem","position":68,"name":"Национальный режим в закупках","url":"https://prog815.github.io/okpd2-pp1875/"},
+      {"@type":"ListItem","position":69,"name":"Продукция по видам экономической деятельности","url":"https://prog815.github.io/okpd2/"}
     ]
   }
 }
@@ -312,658 +265,892 @@
 <header class="hero">
   <div class="wrap">
     <span class="brand">📚 Экосистема «Классик»</span>
-    <h1>Справочники и открытые данные</h1>
-    <p class="lead">Единая витрина общероссийских классификаторов, справочников на основе открытых данных и реестров Банка России. Переход по коду, без поиска и лишних кликов.</p>
-    <ul class="stats">
-      <li class="stat"><b>14</b>классификаторов</li>
-      <li class="stat"><b>28</b>наборов открытых данных</li>
-      <li class="stat"><b>27</b>реестров Банка России</li>
-      <li class="stat"><b>регулярно</b>обновление данных</li>
-    </ul>
+    <h1>Центральный Хаб справочников</h1>
+    <p class="lead">Единая точка навигации по всем классификаторам, наборам открытых данных и реестрам Банка России. Поиск по коду, названию или тегам.</p>
+    
+    <div class="hero-actions">
+      <button class="btn" id="bookmark-btn" title="Добавить страницу в закладки браузера">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+        В закладки
+      </button>
+      <a href="https://github.com/prog815/prog815.github.io#readme" class="btn" target="_blank" rel="noopener">Описание проекта</a>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><b>14</b><span>Классификаторы</span></div>
+      <div class="stat-box"><b>28</b><span>Открытые данные</span></div>
+      <div class="stat-box"><b>27</b><span>Реестры ЦБ РФ</span></div>
+      <div class="stat-box"><b>69</b><span>Всего справочников</span></div
+    </div>
   </div>
 </header>
 
-<nav class="sectionnav" aria-label="Разделы страницы">
-  <div class="wrap">
-    <ul>
-      <li>
-        <a class="sectionnav__link" href="#classifiers">
-          Классификаторы <span class="sectionnav__count">14</span>
-        </a>
-      </li>
-      <li>
-        <a class="sectionnav__link" href="#opendata">
-          Открытые данные <span class="sectionnav__count">28</span>
-        </a>
-      </li>
-      <li>
-        <a class="sectionnav__link" href="#cbr">
-          Банк России <span class="sectionnav__count">27</span>
-        </a>
-      </li>
-    </ul>
-  </div>
-</nav>
-
 <main class="wrap" id="content">
-
-  <section id="classifiers" aria-labelledby="h-classifiers">
-    <h2 id="h-classifiers">Классификаторы <span class="hcount">14</span></h2>
-    <div class="grid">
-
-      <article class="card" id="okpd2">
-        <div class="card__top"><span class="code">ОКПД2</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okpd2/">Продукция по видам экономической деятельности</a></h3>
-        <p>Иерархический классификатор товаров, работ и услуг для закупок и статистики.</p>
-        <ul class="tags"><li>товары</li><li>закупки</li><li>экономика</li></ul>
-      </article>
-
-      <article class="card" id="pp1875">
-        <div class="card__top"><span class="code">ПП 1875</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okpd2-pp1875/">Национальный режим в закупках</a></h3>
-        <p>Ограничения и запреты на иностранные товары по кодам ОКПД2.</p>
-        <ul class="tags"><li>закупки</li><li>нацрежим</li><li>44-ФЗ</li></ul>
-      </article>
-
-      <article class="card" id="okei">
-        <div class="card__top"><span class="code">ОКЕИ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okei/">Единицы измерения</a></h3>
-        <p>Общероссийский классификатор единиц измерения и их кодов.</p>
-        <ul class="tags"><li>единицы</li><li>измерения</li></ul>
-      </article>
-
-      <article class="card" id="okved2">
-        <div class="card__top"><span class="code">ОКВЭД2</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okved2/">Виды экономической деятельности</a></h3>
-        <p>Коды видов деятельности для регистрации бизнеса и отчётности.</p>
-        <ul class="tags"><li>бизнес</li><li>статистика</li><li>коды</li></ul>
-      </article>
-
-      <article class="card" id="okopf">
-        <div class="card__top"><span class="code">ОКОПФ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okopf/">Организационно-правовые формы</a></h3>
-        <p>ООО, АО, ПАО, НКО и другие формы юридических лиц.</p>
-        <ul class="tags"><li>юрлица</li><li>бизнес</li></ul>
-      </article>
-
-      <article class="card" id="okfs">
-        <div class="card__top"><span class="code">ОКФС</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okfs/">Формы собственности</a></h3>
-        <p>Государственная, муниципальная, частная и иные формы собственности.</p>
-        <ul class="tags"><li>собственность</li><li>юрлица</li></ul>
-      </article>
-
-      <article class="card" id="okogu">
-        <div class="card__top"><span class="code">ОКОГУ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okogu/">Органы государственной власти и управления</a></h3>
-        <p>Классификатор органов власти для отчётности и документов.</p>
-        <ul class="tags"><li>власть</li><li>управление</li></ul>
-      </article>
-
-      <article class="card" id="oktmo">
-        <div class="card__top"><span class="code">ОКТМО</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/oktmo/">Территории муниципальных образований</a></h3>
-        <p>Муниципальные образования: города, районы, поселения.</p>
-        <ul class="tags"><li>муниципалитеты</li><li>география</li></ul>
-      </article>
-
-      <article class="card" id="okato">
-        <div class="card__top"><span class="code">ОКАТО</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okato/">Объекты административно-территориального деления</a></h3>
-        <p>Коды регионов, районов и населённых пунктов.</p>
-        <ul class="tags"><li>регионы</li><li>география</li></ul>
-      </article>
-
-      <article class="card" id="okof">
-        <div class="card__top"><span class="code">ОКОФ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okof/">Основные фонды</a></h3>
-        <p>Классификатор основных средств и нематериальных активов.</p>
-        <ul class="tags"><li>учёт</li><li>активы</li><li>бухгалтерия</li></ul>
-      </article>
-
-      <article class="card" id="okz">
-        <div class="card__top"><span class="code">ОКЗ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okz/">Занятия</a></h3>
-        <p>Классификатор профессий и занятий для рынка труда.</p>
-        <ul class="tags"><li>профессии</li><li>труд</li><li>HR</li></ul>
-      </article>
-
-      <article class="card" id="okso">
-        <div class="card__top"><span class="code">ОКСО</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okso/">Специальности по образованию</a></h3>
-        <p>Коды специальностей и направлений подготовки.</p>
-        <ul class="tags"><li>образование</li><li>вузы</li></ul>
-      </article>
-
-      <article class="card" id="okv">
-        <div class="card__top"><span class="code">ОКВ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/okv/">Валюты</a></h3>
-        <p>Коды валют и их наименования по общероссийскому классификатору.</p>
-        <ul class="tags"><li>валюты</li><li>финансы</li></ul>
-      </article>
-
-      <article class="card" id="oksm">
-        <div class="card__top"><span class="code">ОКСМ</span><span class="badge">классификатор</span></div>
-        <h3><a href="https://prog815.github.io/oksm/">Страны мира</a></h3>
-        <p>Коды и наименования стран мира.</p>
-        <ul class="tags"><li>страны</li><li>география</li></ul>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="opendata" aria-labelledby="h-opendata">
-    <h2 id="h-opendata">Открытые данные <span class="hcount">28</span></h2>
-    <div class="grid">
-
-      <article class="card" id="minjust-unwanted">
-        <div class="card__top"><span class="code">Минюст</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/minjust-unwanted/">Перечень нежелательных организаций</a></h3>
-        <p>Актуальный реестр организаций, признанных нежелательными.</p>
-        <ul class="tags"><li>реестр</li><li>НКО</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="extremist-materials">
-        <div class="card__top"><span class="code">Минюст</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/extremist-materials/">Федеральный список экстремистских материалов</a></h3>
-        <p>Официальный реестр материалов, признанных экстремистскими.</p>
-        <ul class="tags"><li>реестр</li><li>безопасность</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="tor-residents">
-        <div class="card__top"><span class="code">ТОР</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/tor-residents/">Реестр резидентов ТОР Оренбургской области</a></h3>
-        <p>Сведения об организациях — резидентах территорий опережающего развития.</p>
-        <ul class="tags"><li>реестр</li><li>ТОР</li><li>бизнес</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="rostekhnadzor-territorial-organs">
-        <div class="card__top"><span class="code">Ростехнадзор</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/rostekhnadzor-territorial-organs/">Территориальные органы Ростехнадзора</a></h3>
-        <p>Перечень территориальных органов с контактными данными и адресами.</p>
-        <ul class="tags"><li>реестр</li><li>органы власти</li><li>надзор</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="mid-territorial-organs">
-        <div class="card__top"><span class="code">МИД</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/mid-territorial-organs/">Территориальные органы МИД России</a></h3>
-        <p>Перечень представительств Министерства иностранных дел в субъектах РФ.</p>
-        <ul class="tags"><li>реестр</li><li>органы власти</li><li>МИД</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="advocates-registry">
-        <div class="card__top"><span class="code">Адвокаты</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/advocates-registry/">Сведения из реестра адвокатов субъектов РФ</a></h3>
-        <p>Официальный реестр адвокатов: ФИО, реестровый номер, статус, адвокатская палата.</p>
-        <ul class="tags"><li>реестр</li><li>адвокаты</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="nko-opo">
-        <div class="card__top"><span class="code">НКО-ОПУ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/nko-opo/">Реестр НКО — исполнителей общественно полезных услуг</a></h3>
-        <p>Официальный реестр некоммерческих организаций, имеющих право оказывать общественно полезные услуги.</p>
-        <ul class="tags"><li>реестр</li><li>НКО</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="fstec-licenses">
-        <div class="card__top"><span class="code">ФСТЭК</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/fstec-licenses/">Реестр лицензий ФСТЭК России (ТЗКИ)</a></h3>
-        <p>Официальный реестр организаций, имеющих лицензию на деятельность по технической защите конфиденциальной информации.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>ФСТЭК</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="fstec-szki">
-        <div class="card__top"><span class="code">ФСТЭК СЗКИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/fstec-szki/">Реестр лицензий на деятельность по разработке и производству средств защиты конфиденциальной информации</a></h3>
-        <p>Официальный реестр лицензий ФСТЭК России на разработку и производство СЗКИ.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>ФСТЭК</li><li>ИБ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="fstec-szi">
-        <div class="card__top"><span class="code">ФСТЭК СЗИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/fstec-szi/">Государственный реестр сертифицированных средств защиты информации</a></h3>
-        <p>Официальный реестр сертифицированных средств защиты информации (СЗИ), прошедших сертификацию в системе ФСТЭК России.</p>
-        <ul class="tags"><li>реестр</li><li>сертификация</li><li>ФСТЭК</li><li>ИБ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="sro-registry">
-        <div class="card__top"><span class="code">СРО</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/sro-registry/">Сведения из Реестра саморегулируемых организаций</a></h3>
-        <p>Официальный реестр саморегулируемых организаций (СРО) Ростехнадзора.</p>
-        <ul class="tags"><li>реестр</li><li>СРО</li><li>Ростехнадзор</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="political-parties">
-        <div class="card__top"><span class="code">Партии</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/political-parties/">Список зарегистрированных политических партий</a></h3>
-        <p>Официальный перечень партий, зарегистрированных Минюстом России.</p>
-        <ul class="tags"><li>реестр</li><li>партии</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="expert-technicians">
-        <div class="card__top"><span class="code">Эксперты</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/expert-technicians/">Государственный реестр экспертов-техников</a></h3>
-        <p>Официальный перечень специалистов с правом проведения независимой технической экспертизы.</p>
-        <ul class="tags"><li>реестр</li><li>эксперты</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="foreign-ngo-branches">
-        <div class="card__top"><span class="code">Иностр. НКО</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/foreign-ngo-branches/">Реестр филиалов и представительств иностранных НКО</a></h3>
-        <p>Официальный перечень филиалов и представительств иностранных некоммерческих организаций.</p>
-        <ul class="tags"><li>реестр</li><li>НКО</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="foreign-advocates">
-        <div class="card__top"><span class="code">Иностр. адвокаты</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/foreign-advocates/">Реестр адвокатов иностранных государств</a></h3>
-        <p>Официальный перечень иностранных адвокатов, осуществляющих деятельность на территории РФ.</p>
-        <ul class="tags"><li>реестр</li><li>адвокаты</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="licenses-comm">
-        <div class="card__top"><span class="code">Лицензии связи</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/licenses-comm/">Реестр лицензий в области связи</a></h3>
-        <p>Официальный реестр лицензий, выданных Роскомнадзором операторам связи.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="svyaz-licenses">
-        <div class="card__top"><span class="code">Связь (Инфо)</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/svyaz-licenses/">Информация о предоставлении лицензий в сфере связи</a></h3>
-        <p>История процедур по лицензиям связи: предоставление, продление, переоформление, приостановка, прекращение (Роскомнадзор).</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>связь</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="foreign-periodicals">
-        <div class="card__top"><span class="code">Зарубежные СМИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/foreign-periodicals/">Реестр разрешений на распространение зарубежных периодических изданий</a></h3>
-        <p>Официальный реестр разрешений на распространение зарубежных печатных изданий на территории РФ (Роскомнадзор).</p>
-        <ul class="tags"><li>реестр</li><li>СМИ</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="res-vchu">
-        <div class="card__top"><span class="code">РЭС и ВЧУ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/res-vchu/">Реестр РЭС и ВЧУ, разрешённых для ввоза на территорию РФ</a></h3>
-        <p>Сведения о радиоэлектронных средствах и высокочастотных устройствах, разрешённых для ввоза в Российскую Федерацию (Роскомнадзор).</p>
-        <ul class="tags"><li>реестр</li><li>РЭС</li><li>ввоз</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="private-detectives">
-        <div class="card__top"><span class="code">Детективы</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/private-detectives/">Организации, имеющие лицензию на осуществление частной детективной (сыскной) деятельности</a></h3>
-        <p>Официальный реестр лицензий на частную детективную (сыскную) деятельность, выданных Росгвардией.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>Росгвардия</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="private-security">
-        <div class="card__top"><span class="code">Охрана</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/private-security/">Организации, имеющие лицензию на осуществление частной охранной деятельности</a></h3>
-        <p>Официальный реестр лицензий на частную охранную деятельность, выданных Росгвардией.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>Росгвардия</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="alcohol-suspensions">
-        <div class="card__top"><span class="code">Алкоголь</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/alcohol-suspensions/">Организации с приостановленными лицензиями (алкоголь)</a></h3>
-        <p>Официальный список организаций, в отношении которых Росалкогольтабакконтролем приняты решения о приостановлении действия лицензий.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>алкоголь</li><li>Росалкогольтабакконтроль</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="weapons-licenses">
-        <div class="card__top"><span class="code">Оружие</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/weapons-licenses/">Организации, имеющие лицензии на осуществление деятельности по хранению и торговле гражданским и служебным оружием, патронами</a></h3>
-        <p>Официальный реестр лицензий на хранение и торговлю оружием и патронами, выданных Росгвардией.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>оружие</li><li>Росгвардия</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="notaries">
-        <div class="card__top"><span class="code">Нотариусы</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/notaries/">Сведения, содержащиеся в реестре нотариусов и лиц, сдавших квалификационный экзамен</a></h3>
-        <p>Официальный реестр нотариусов и лиц, сдавших квалификационный экзамен, ведомый Минюстом России.</p>
-        <ul class="tags"><li>реестр</li><li>нотариусы</li><li>Минюст</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="svh">
-        <div class="card__top"><span class="code">СВХ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/svh/">Реестр владельцев складов временного хранения</a></h3>
-        <p>Официальный реестр владельцев складов временного хранения (СВХ), ведомый ФТС России.</p>
-        <ul class="tags"><li>реестр</li><li>таможня</li><li>ФТС</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="trois">
-        <div class="card__top"><span class="code">ТРОИС</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/trois/">Таможенный реестр объектов интеллектуальной собственности</a></h3>
-        <p>Официальный реестр объектов интеллектуальной собственности, ведомый ФТС России.</p>
-        <ul class="tags"><li>реестр</li><li>таможня</li><li>интеллектуальная собственность</li><li>ФТС</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="customs-representatives">
-        <div class="card__top"><span class="code">Таможня</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/customs-representatives/">Реестр таможенных представителей</a></h3>
-        <p>Сведения о юридических лицах, включённых в реестр таможенных представителей (ФТС России).</p>
-        <ul class="tags"><li>реестр</li><li>таможня</li><li>ФТС</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="ori">
-        <div class="card__top"><span class="code">ОРИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/ori/">Реестр организаторов распространения информации в сети «Интернет»</a></h3>
-        <p>Официальный реестр юридических лиц и иностранных организаций, зарегистрированных Роскомнадзором в качестве ОРИ.</p>
-        <ul class="tags"><li>реестр</li><li>Роскомнадзор</li><li>интернет</li><li>открытые данные</li></ul>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="cbr" aria-labelledby="h-cbr">
-    <h2 id="h-cbr">Банк России <span class="hcount">27</span></h2>
-    <div class="grid">
-
-      <article class="card" id="pif-registry">
-        <div class="card__top"><span class="code">ПИФ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/pif-registry/">Реестр паевых инвестиционных фондов (ПИФ)</a></h3>
-        <p>Справочный снимок официального реестра паевых инвестиционных фондов Банка России.</p>
-        <ul class="tags"><li>реестр</li><li>ПИФ</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="ssd-registry">
-        <div class="card__top"><span class="code">ССД</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/ssd-registry/">Реестр субъектов страхового дела</a></h3>
-        <p>Справочный снимок официального реестра страховщиков, перестраховщиков и их лицензий.</p>
-        <ul class="tags"><li>реестр</li><li>страхование</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="mfo-registry">
-        <div class="card__top"><span class="code">МФО</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/mfo-registry/">Государственный реестр микрофинансовых организаций</a></h3>
-        <p>Справочный снимок официального реестра микрофинансовых и микрокредитных компаний Банка России.</p>
-        <ul class="tags"><li>реестр</li><li>МФО</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="lombard-registry">
-        <div class="card__top"><span class="code">ЛОМБ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/lombard-registry/">Государственный реестр ломбардов</a></h3>
-        <p>Справочный снимок официального реестра ломбардов Банка России. Проверка перед сдачей имущества.</p>
-        <ul class="tags"><li>реестр</li><li>ломбарды</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="invest-advisers-registry">
-        <div class="card__top"><span class="code">Инвестсоветники</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/invest-advisers-registry/">Единый реестр инвестиционных советников</a></h3>
-        <p>Справочный снимок официального реестра инвестиционных советников Банка России. Проверка по названию, ИНН и домену сайта.</p>
-        <ul class="tags"><li>реестр</li><li>инвестиции</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="uk-licenses-registry">
-        <div class="card__top"><span class="code">УК</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/uk-licenses-registry/">Реестр лицензий управляющих компаний</a></h3>
-        <p>Справочный снимок официального реестра лицензий управляющих компаний Банка России. Проверка по названию, ИНН, ОГРН и домену сайта.</p>
-        <ul class="tags"><li>реестр</li><li>УК</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="specdepositaries-registry">
-        <div class="card__top"><span class="code">Спецдеп</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/specdepositaries-registry/">Реестр лицензий специализированных депозитариев</a></h3>
-        <p>Справочный снимок официального реестра лицензий специализированных депозитариев Банка России. Контроль ПИФ и НПФ.</p>
-        <ul class="tags"><li>реестр</li><li>спецдепозитарии</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="npf-licenses-registry">
-        <div class="card__top"><span class="code">НПФ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/npf-licenses-registry/">Реестр лицензий негосударственных пенсионных фондов</a></h3>
-        <p>Справочный снимок официального реестра лицензий НПФ Банка России. Проверка по ИНН, ОГРН, номеру лицензии и домену сайта.</p>
-        <ul class="tags"><li>реестр</li><li>НПФ</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="skpk-registry">
-        <div class="card__top"><span class="code">СКПК</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/skpk-registry/">Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)</a></h3>
-        <p>Справочный снимок официального реестра СКПК Банка России. Проверка кооператива перед вступлением или займом: ИНН, ОГРН, регион, адрес, руководитель, СРО и статус в реестре.</p>
-        <ul class="tags"><li>реестр</li><li>СКПК</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="brokers-registry">
-        <div class="card__top"><span class="code">БРОКЕРЫ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/brokers-registry/">Реестр лицензий брокеров</a></h3>
-        <p>Справочный снимок официального реестра брокерских лицензий Банка России. Проверка по ИНН, ОГРН и номеру лицензии перед открытием счёта.</p>
-        <ul class="tags"><li>реестр</li><li>брокеры</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="payment-acceptance-registry">
-        <div class="card__top"><span class="code">ОПП</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/payment-acceptance-registry/">Реестр операторов по приёму платежей</a></h3>
-        <p>Справочный снимок официального реестра операторов по приёму платежей Банка России. Проверка расчётных центров и операторов, принимающих платежи физлиц (ЖКХ, связь и др.).</p>
-        <ul class="tags"><li>реестр</li><li>платежи</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="invest-platforms-registry">
-        <div class="card__top"><span class="code">ИНВЕСТ-ПЛАТФОРМЫ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/invest-platforms-registry/">Реестр операторов инвестиционных платформ</a></h3>
-        <p>Справочный снимок официального реестра операторов инвестиционных платформ Банка России. Проверка оператора краудинвестинга: вставьте ссылку на площадку или введите ИНН/ОГРН.</p>
-        <ul class="tags"><li>реестр</li><li>краудинвестинг</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="kpk-registry">
-        <div class="card__top"><span class="code">КПК</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/kpk-registry/">Государственный реестр кредитных потребительских кооперативов (КПК)</a></h3>
-        <p>Справочный снимок официального реестра КПК Банка России. Проверка кооператива перед вступлением или передачей сбережений: статус, ограничения деятельности ЦБ, дата начала права, контакты.</p>
-        <ul class="tags"><li>реестр</li><li>КПК</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="payment-systems-registry">
-        <div class="card__top"><span class="code">ОПС</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/payment-systems-registry/">Реестр операторов платёжных систем</a></h3>
-        <p>Справочный снимок официального реестра операторов платёжных систем Банка России. Какое юрлицо стоит за известной системой: ИНН, ОГРН, статус, значимость ПС, контакты.</p>
-        <ul class="tags"><li>реестр</li><li>платёжные системы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="revoked-licenses-registry">
-        <div class="card__top"><span class="code">АННУЛИРОВАННЫЕ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/revoked-licenses-registry/">Реестр аннулированных лицензий профессиональных участников рынка ценных бумаг</a></h3>
-        <p>Справочный снимок реестра аннулированных лицензий Банка России. Проверка участника рынка ценных бумаг: была ли лицензия аннулирована, когда принято решение и по какой причине.</p>
-        <ul class="tags"><li>реестр</li><li>лицензии</li><li>аннулирование</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="depositaries-registry">
-        <div class="card__top"><span class="code">ДЕПОЗИТАРИИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/depositaries-registry/">Реестр лицензий депозитариев</a></h3>
-        <p>Справочный снимок официального реестра лицензий на осуществление депозитарной деятельности Банка России. Проверка депозитария из договора или выписки по счёту депо: ИНН, ОГРН, номер лицензии, дата выдачи, срок, телефоны.</p>
-        <ul class="tags"><li>реестр</li><li>депозитарии</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="securities-management-registry">
-        <div class="card__top"><span class="code">УПРАВЛЕНИЕ ЦБ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/securities-management-registry/">Реестр лицензий на управление ценными бумагами</a></h3>
-        <p>Справочный снимок официального реестра лицензий на осуществление деятельности по управлению ценными бумагами Банка России. Проверка организации из договора доверительного управления или портфельной выписки: ИНН, ОГРН, номер лицензии, дата выдачи, срок, телефоны.</p>
-        <ul class="tags"><li>реестр</li><li>управление ценными бумагами</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="bank-payment-agents-registry">
-        <div class="card__top"><span class="code">БАНК. АГЕНТЫ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/bank-payment-agents-registry/">Перечень банковских платёжных агентов — платёжных агрегаторов</a></h3>
-        <p>Справочный перечень банковских платёжных агентов, осуществляющих операции платёжных агрегаторов Банка России. Проверка организации из договора или реквизитов платёжного агрегатора по ИНН или названию.</p>
-        <ul class="tags"><li>перечень</li><li>платёжные агрегаторы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="e-money-operators-registry">
-        <div class="card__top"><span class="code">ЭДС</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/e-money-operators-registry/">Перечень операторов электронных денежных средств</a></h3>
-        <p>Справочный перечень операторов электронных денежных средств Банка России. Проверка кредитной организации по регистрационному номеру, названию или дате начала деятельности.</p>
-        <ul class="tags"><li>перечень</li><li>ЭДС</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="bondholder-representatives-registry">
-        <div class="card__top"><span class="code">ПВО</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/bondholder-representatives-registry/">Список представителей владельцев облигаций</a></h3>
-        <p>Справочный список Банка России о лицах, осуществляющих деятельность представителей владельцев облигаций. Проверка организации из решения о выпуске: ОГРН, дата включения, адрес, сведения о лицензиях.</p>
-        <ul class="tags"><li>список</li><li>облигации</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="foreign-bank-offices-registry">
-        <div class="card__top"><span class="code">ИНОСТРАННЫЕ БАНКИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/foreign-bank-offices-registry/">Реестр представительств иностранных кредитных организаций</a></h3>
-        <p>Справочный реестр аккредитованных представительств иностранных кредитных организаций Банка России. Проверка представительства по регистрационному номеру, названию, стране или дате аккредитации: статус, руководитель, адрес, контакты.</p>
-        <ul class="tags"><li>реестр</li><li>иностранные банки</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="aofr-registry">
-        <div class="card__top"><span class="code">АУДИТ ФИНРЫНКА</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/aofr-registry/">Реестр аудиторских организаций на финансовом рынке</a></h3>
-        <p>Справочный реестр аудиторских организаций, которым Банк России разрешает аудитировать общественно значимые организации на финансовом рынке. Проверка организации из аудиторского заключения: ОРНЗ, ИНН, ОГРН, наименование, статус, даты внесения и исключения, контакты.</p>
-        <ul class="tags"><li>реестр</li><li>аудиторы</li><li>финрынок</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="registrars-registry">
-        <div class="card__top"><span class="code">РЕГИСТРАТОРЫ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/registrars-registry/">Реестр лицензий регистраторов рынка ценных бумаг</a></h3>
-        <p>Справочный реестр лицензий регистраторов рынка ценных бумаг Банка России. Проверка регистратора из документов эмитента по ИНН, ОГРН, номеру лицензии или названию: статус, дата выдачи, срок действия, адрес и телефоны. Не показывает, реестры каких эмитентов ведёт организация.</p>
-        <ul class="tags"><li>реестр</li><li>регистраторы</li><li>ценные бумаги</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="bki-registry">
-        <div class="card__top"><span class="code">БКИ</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/bki-registry/">Государственный реестр бюро кредитных историй</a></h3>
-        <p>Справочный реестр бюро кредитных историй Банка России. Проверка БКИ по номеру, ИНН, ОГРН или названию: статус (действующее/исключённое), квалифицированный статус, дата внесения, сайты и контакты. 6 действующих и 33 исключённых бюро — вся история реестра с 2006 года.</p>
-        <ul class="tags"><li>реестр</li><li>кредитные истории</li><li>БКИ</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="zhnk-registry">
-        <div class="card__top"><span class="code">ЖНК</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/zhnk-registry/">Реестр жилищных накопительных кооперативов (ЖНК)</a></h3>
-        <p>Справочный реестр жилищных накопительных кооперативов Банка России. Проверка ЖНК перед вступлением по названию, ИНН или ОГРН: адрес, дата внесения в реестр, примечания ЕГРЮЛ. 33 действующих кооператива на всю страну.</p>
-        <ul class="tags"><li>реестр</li><li>ЖНК</li><li>жилищные кооперативы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="cfa-ois-registry">
-        <div class="card__top"><span class="code">ЦФА ОИС</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/cfa-ois-registry/">Операторы информационных систем выпуска ЦФА</a></h3>
-        <p>Справочный реестр операторов информационных систем, в которых выпускаются цифровые финансовые активы, Банка России. Проверка по названию, ИНН, ОГРН или домену сайта: статус, контакты, сведения об электронной платформе и раздельные даты исключения.</p>
-        <ul class="tags"><li>реестр</li><li>ЦФА</li><li>информационные системы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-      <article class="card" id="installment-operators-registry">
-        <div class="card__top"><span class="code">РАССРОЧКА</span><span class="badge badge--opendata">открытые данные</span></div>
-        <h3><a href="https://prog815.github.io/installment-operators-registry/">Операторы сервиса рассрочки</a></h3>
-        <p>Справочный реестр операторов сервиса рассрочки Банка России. Проверка юрлица из договора по ИНН, ОГРН, названию или домену: статус, дата внесения, контакты. Бренд на кассе и юрлицо в договоре могут различаться.</p>
-        <ul class="tags"><li>реестр</li><li>рассрочка</li><li>BNPL</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
-      </article>
-
-    </div>
-  </section>
-
+  <div class="controls">
+    <input type="search" id="hub-search" placeholder="Поиск по коду, названию или тегам..." aria-label="Поиск справочников" autocomplete="off">
+    <select id="hub-filter" aria-label="Фильтр по разделу">
+      <option value="all">Все разделы (69)</option>
+      <option value="classifiers">Классификаторы (14)</option>
+      <option value="opendata">Открытые данные (28)</option>
+      <option value="cbr">Банк России (27)</option>
+    </select>
+    <button class="btn-reset" id="reset-all" title="Очистить поиск и фильтры">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      Сбросить
+    </button>
+  </div>
+
+  <div class="results-header">
+    <span>Найдено: <b id="results-count">69</b></span>
+    <span style="font-size:12px">Обновлено: 20.12.2026</span>
+  </div>
+
+  <div id="results-list">
+    <article class="card" id="installment-operators-registry" data-category="cbr" data-searchable="рассрочка операторы сервиса рассрочки справочный реестр операторов сервиса рассрочки банка россии. проверка юрлица из договора по инн, огрн, названию или домену: статус, дата внесения, контакты. бренд на кассе и юрлицо в договоре могут различаться. реестр рассрочка bnpl цб рф открытые данные" title="Перейти к справочнику Операторы сервиса рассрочки">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">РАССРОЧКА</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/installment-operators-registry/">Операторы сервиса рассрочки</a></h3>
+      <p class="desc">Справочный реестр операторов сервиса рассрочки Банка России. Проверка юрлица из договора по ИНН, ОГРН, названию или домену: статус, дата внесения, контакты. Бренд на кассе и юрлицо в договоре могут различаться.</p>
+      <ul class="tags"><li>реестр</li><li>рассрочка</li><li>BNPL</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="cfa-ois-registry" data-category="cbr" data-searchable="цфа оис операторы информационных систем выпуска цфа справочный реестр операторов информационных систем, в которых выпускаются цифровые финансовые активы, банка россии. проверка по названию, инн, огрн или домену сайта: статус, контакты, сведения об электронной платформе и раздельные даты исключения. реестр цфа информационные системы цб рф открытые данные" title="Перейти к справочнику Операторы информационных систем выпуска ЦФА">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ЦФА ОИС</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/cfa-ois-registry/">Операторы информационных систем выпуска ЦФА</a></h3>
+      <p class="desc">Справочный реестр операторов информационных систем, в которых выпускаются цифровые финансовые активы, Банка России. Проверка по названию, ИНН, ОГРН или домену сайта: статус, контакты, сведения об электронной платформе и раздельные даты исключения.</p>
+      <ul class="tags"><li>реестр</li><li>ЦФА</li><li>информационные системы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="zhnk-registry" data-category="cbr" data-searchable="жнк реестр жилищных накопительных кооперативов (жнк) справочный реестр жилищных накопительных кооперативов банка россии. проверка жнк перед вступлением по названию, инн или огрн: адрес, дата внесения в реестр, примечания егрюл. 33 действующих кооператива на всю страну. реестр жнк жилищные кооперативы цб рф открытые данные" title="Перейти к справочнику Реестр жилищных накопительных кооперативов (ЖНК)">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ЖНК</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/zhnk-registry/">Реестр жилищных накопительных кооперативов (ЖНК)</a></h3>
+      <p class="desc">Справочный реестр жилищных накопительных кооперативов Банка России. Проверка ЖНК перед вступлением по названию, ИНН или ОГРН: адрес, дата внесения в реестр, примечания ЕГРЮЛ. 33 действующих кооператива на всю страну.</p>
+      <ul class="tags"><li>реестр</li><li>ЖНК</li><li>жилищные кооперативы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="bki-registry" data-category="cbr" data-searchable="бки государственный реестр бюро кредитных историй справочный реестр бюро кредитных историй банка россии. проверка бки по номеру, инн, огрн или названию: статус (действующее/исключённое), квалифицированный статус, дата внесения, сайты и контакты. 6 действующих и 33 исключённых бюро. реестр кредитные истории бки цб рф открытые данные" title="Перейти к справочнику Государственный реестр бюро кредитных историй">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">БКИ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/bki-registry/">Государственный реестр бюро кредитных историй</a></h3>
+      <p class="desc">Справочный реестр бюро кредитных историй Банка России. Проверка БКИ по номеру, ИНН, ОГРН или названию: статус (действующее/исключённое), квалифицированный статус, дата внесения, сайты и контакты. 6 действующих и 33 исключённых бюро.</p>
+      <ul class="tags"><li>реестр</li><li>кредитные истории</li><li>БКИ</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="registrars-registry" data-category="cbr" data-searchable="регистраторы реестр лицензий регистраторов рынка ценных бумаг справочный реестр лицензий регистраторов рынка ценных бумаг банка россии. проверка регистратора из документов эмитента по инн, огрн, номеру лицензии или названию: статус, дата выдачи, срок действия, адрес и телефоны. реестр регистраторы ценные бумаги цб рф открытые данные" title="Перейти к справочнику Реестр лицензий регистраторов рынка ценных бумаг">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">РЕГИСТРАТОРЫ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/registrars-registry/">Реестр лицензий регистраторов рынка ценных бумаг</a></h3>
+      <p class="desc">Справочный реестр лицензий регистраторов рынка ценных бумаг Банка России. Проверка регистратора из документов эмитента по ИНН, ОГРН, номеру лицензии или названию: статус, дата выдачи, срок действия, адрес и телефоны.</p>
+      <ul class="tags"><li>реестр</li><li>регистраторы</li><li>ценные бумаги</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="aofr-registry" data-category="cbr" data-searchable="аудит финрынка реестр аудиторских организаций на финансовом рынке справочный реестр аудиторских организаций, которым банк россии разрешает аудитировать общественно значимые организации на финансовом рынке. проверка организации из аудиторского заключения: орнз, инн, огрн, наименование, статус. реестр аудиторы финрынок цб рф открытые данные" title="Перейти к справочнику Реестр аудиторских организаций на финансовом рынке">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">АУДИТ ФИНРЫНКА</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/aofr-registry/">Реестр аудиторских организаций на финансовом рынке</a></h3>
+      <p class="desc">Справочный реестр аудиторских организаций, которым Банк России разрешает аудитировать общественно значимые организации на финансовом рынке. Проверка организации из аудиторского заключения: ОРНЗ, ИНН, ОГРН, наименование, статус.</p>
+      <ul class="tags"><li>реестр</li><li>аудиторы</li><li>финрынок</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="foreign-bank-offices-registry" data-category="cbr" data-searchable="иностранные банки реестр представительств иностранных кредитных организаций справочный реестр аккредитованных представительств иностранных кредитных организаций банка россии. проверка представительства по регистрационному номеру, названию, стране или дате аккредитации: статус, руководитель, адрес, контакты. реестр иностранные банки цб рф открытые данные" title="Перейти к справочнику Реестр представительств иностранных кредитных организаций">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ИНОСТРАННЫЕ БАНКИ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/foreign-bank-offices-registry/">Реестр представительств иностранных кредитных организаций</a></h3>
+      <p class="desc">Справочный реестр аккредитованных представительств иностранных кредитных организаций Банка России. Проверка представительства по регистрационному номеру, названию, стране или дате аккредитации: статус, руководитель, адрес, контакты.</p>
+      <ul class="tags"><li>реестр</li><li>иностранные банки</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="bondholder-representatives-registry" data-category="cbr" data-searchable="пво список представителей владельцев облигаций справочный список банка россии о лицах, осуществляющих деятельность представителей владельцев облигаций. проверка организации из решения о выпуске: огрн, дата включения, адрес, сведения о лицензиях. список облигации цб рф открытые данные" title="Перейти к справочнику Список представителей владельцев облигаций">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ПВО</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/bondholder-representatives-registry/">Список представителей владельцев облигаций</a></h3>
+      <p class="desc">Справочный список Банка России о лицах, осуществляющих деятельность представителей владельцев облигаций. Проверка организации из решения о выпуске: ОГРН, дата включения, адрес, сведения о лицензиях.</p>
+      <ul class="tags"><li>список</li><li>облигации</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="e-money-operators-registry" data-category="cbr" data-searchable="эдс перечень операторов электронных денежных средств справочный перечень операторов электронных денежных средств банка россии. проверка кредитной организации по регистрационному номеру, названию или дате начала деятельности. перечень эдс цб рф открытые данные" title="Перейти к справочнику Перечень операторов электронных денежных средств">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ЭДС</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/e-money-operators-registry/">Перечень операторов электронных денежных средств</a></h3>
+      <p class="desc">Справочный перечень операторов электронных денежных средств Банка России. Проверка кредитной организации по регистрационному номеру, названию или дате начала деятельности.</p>
+      <ul class="tags"><li>перечень</li><li>ЭДС</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="bank-payment-agents-registry" data-category="cbr" data-searchable="банк. агенты перечень банковских платёжных агентов — платёжных агрегаторов справочный перечень банковских платёжных агентов, осуществляющих операции платёжных агрегаторов банка россии. проверка организации из договора или реквизитов платёжного агрегатора по инн или названию. перечень платёжные агрегаторы цб рф открытые данные" title="Перейти к справочнику Перечень банковских платёжных агентов — платёжных агрегаторов">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">БАНК. АГЕНТЫ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/bank-payment-agents-registry/">Перечень банковских платёжных агентов — платёжных агрегаторов</a></h3>
+      <p class="desc">Справочный перечень банковских платёжных агентов, осуществляющих операции платёжных агрегаторов Банка России. Проверка организации из договора или реквизитов платёжного агрегатора по ИНН или названию.</p>
+      <ul class="tags"><li>перечень</li><li>платёжные агрегаторы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="securities-management-registry" data-category="cbr" data-searchable="управление цб реестр лицензий на управление ценными бумагами справочный снимок официального реестра лицензий на осуществление деятельности по управлению ценными бумагами банка россии. проверка организации из договора доверительного управления: инн, огрн, номер лицензии, дата выдачи, срок, телефоны. реестр управление ценными бумагами цб рф открытые данные" title="Перейти к справочнику Реестр лицензий на управление ценными бумагами">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">УПРАВЛЕНИЕ ЦБ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/securities-management-registry/">Реестр лицензий на управление ценными бумагами</a></h3>
+      <p class="desc">Справочный снимок официального реестра лицензий на осуществление деятельности по управлению ценными бумагами Банка России. Проверка организации из договора доверительного управления: ИНН, ОГРН, номер лицензии, дата выдачи, срок, телефоны.</p>
+      <ul class="tags"><li>реестр</li><li>управление ценными бумагами</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="depositaries-registry" data-category="cbr" data-searchable="депозитарии реестр лицензий депозитариев справочный снимок официального реестра лицензий на осуществление депозитарной деятельности банка россии. проверка депозитария из договора или выписки по счёту депо: инн, огрн, номер лицензии, дата выдачи, срок, телефоны. реестр депозитарии цб рф открытые данные" title="Перейти к справочнику Реестр лицензий депозитариев">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ДЕПОЗИТАРИИ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/depositaries-registry/">Реестр лицензий депозитариев</a></h3>
+      <p class="desc">Справочный снимок официального реестра лицензий на осуществление депозитарной деятельности Банка России. Проверка депозитария из договора или выписки по счёту депо: ИНН, ОГРН, номер лицензии, дата выдачи, срок, телефоны.</p>
+      <ul class="tags"><li>реестр</li><li>депозитарии</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="revoked-licenses-registry" data-category="cbr" data-searchable="аннулированные реестр аннулированных лицензий профессиональных участников рынка ценных бумаг справочный снимок реестра аннулированных лицензий банка россии. проверка участника рынка ценных бумаг: была ли лицензия аннулирована, когда принято решение и по какой причине. реестр лицензии аннулирование цб рф открытые данные" title="Перейти к справочнику Реестр аннулированных лицензий профессиональных участников рынка ценных бумаг">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">АННУЛИРОВАННЫЕ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/revoked-licenses-registry/">Реестр аннулированных лицензий профессиональных участников рынка ценных бумаг</a></h3>
+      <p class="desc">Справочный снимок реестра аннулированных лицензий Банка России. Проверка участника рынка ценных бумаг: была ли лицензия аннулирована, когда принято решение и по какой причине.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>аннулирование</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="payment-systems-registry" data-category="cbr" data-searchable="опс реестр операторов платёжных систем справочный снимок официального реестра операторов платёжных систем банка россии. какое юрлицо стоит за известной системой: инн, огрн, статус, значимость пс, контакты. реестр платёжные системы цб рф открытые данные" title="Перейти к справочнику Реестр операторов платёжных систем">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОПС</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/payment-systems-registry/">Реестр операторов платёжных систем</a></h3>
+      <p class="desc">Справочный снимок официального реестра операторов платёжных систем Банка России. Какое юрлицо стоит за известной системой: ИНН, ОГРН, статус, значимость ПС, контакты.</p>
+      <ul class="tags"><li>реестр</li><li>платёжные системы</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="kpk-registry" data-category="cbr" data-searchable="кпк государственный реестр кредитных потребительских кооперативов (кпк) справочный снимок официального реестра кпк банка россии. проверка кооператива перед вступлением или передачей сбережений: статус, ограничения деятельности цб, дата начала права, контакты. реестр кпк цб рф открытые данные" title="Перейти к справочнику Государственный реестр кредитных потребительских кооперативов (КПК)">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">КПК</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/kpk-registry/">Государственный реестр кредитных потребительских кооперативов (КПК)</a></h3>
+      <p class="desc">Справочный снимок официального реестра КПК Банка России. Проверка кооператива перед вступлением или передачей сбережений: статус, ограничения деятельности ЦБ, дата начала права, контакты.</p>
+      <ul class="tags"><li>реестр</li><li>КПК</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="invest-platforms-registry" data-category="cbr" data-searchable="инвест-платформы реестр операторов инвестиционных платформ справочный снимок официального реестра операторов инвестиционных платформ банка россии. проверка оператора краудинвестинга: вставьте ссылку на площадку или введите инн/огрн. реестр краудинвестинг цб рф открытые данные" title="Перейти к справочнику Реестр операторов инвестиционных платформ">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ИНВЕСТ-ПЛАТФОРМЫ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/invest-platforms-registry/">Реестр операторов инвестиционных платформ</a></h3>
+      <p class="desc">Справочный снимок официального реестра операторов инвестиционных платформ Банка России. Проверка оператора краудинвестинга: вставьте ссылку на площадку или введите ИНН/ОГРН.</p>
+      <ul class="tags"><li>реестр</li><li>краудинвестинг</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="payment-acceptance-registry" data-category="cbr" data-searchable="опп реестр операторов по приёму платежей справочный снимок официального реестра операторов по приёму платежей банка россии. проверка расчётных центров и операторов, принимающих платежи физлиц (жкх, связь и др.). реестр платежи цб рф открытые данные" title="Перейти к справочнику Реестр операторов по приёму платежей">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОПП</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/payment-acceptance-registry/">Реестр операторов по приёму платежей</a></h3>
+      <p class="desc">Справочный снимок официального реестра операторов по приёму платежей Банка России. Проверка расчётных центров и операторов, принимающих платежи физлиц (ЖКХ, связь и др.).</p>
+      <ul class="tags"><li>реестр</li><li>платежи</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="brokers-registry" data-category="cbr" data-searchable="брокеры реестр лицензий брокеров справочный снимок официального реестра брокерских лицензий банка россии. проверка по инн, огрн и номеру лицензии перед открытием счёта. реестр брокеры цб рф открытые данные" title="Перейти к справочнику Реестр лицензий брокеров">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">БРОКЕРЫ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/brokers-registry/">Реестр лицензий брокеров</a></h3>
+      <p class="desc">Справочный снимок официального реестра брокерских лицензий Банка России. Проверка по ИНН, ОГРН и номеру лицензии перед открытием счёта.</p>
+      <ul class="tags"><li>реестр</li><li>брокеры</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="skpk-registry" data-category="cbr" data-searchable="скпк государственный реестр сельскохозяйственных кредитных потребительских кооперативов (скпк) справочный снимок официального реестра скпк банка россии. проверка кооператива перед вступлением или займом: инн, огрн, регион, адрес, руководитель, сро и статус в реестре. реестр скпк цб рф открытые данные" title="Перейти к справочнику Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">СКПК</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/skpk-registry/">Государственный реестр сельскохозяйственных кредитных потребительских кооперативов (СКПК)</a></h3>
+      <p class="desc">Справочный снимок официального реестра СКПК Банка России. Проверка кооператива перед вступлением или займом: ИНН, ОГРН, регион, адрес, руководитель, СРО и статус в реестре.</p>
+      <ul class="tags"><li>реестр</li><li>СКПК</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="npf-licenses-registry" data-category="cbr" data-searchable="нпф реестр лицензий негосударственных пенсионных фондов справочный снимок официального реестра лицензий нпф банка россии. проверка по инн, огрн, номеру лицензии и домену сайта. реестр нпф цб рф открытые данные" title="Перейти к справочнику Реестр лицензий негосударственных пенсионных фондов">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">НПФ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/npf-licenses-registry/">Реестр лицензий негосударственных пенсионных фондов</a></h3>
+      <p class="desc">Справочный снимок официального реестра лицензий НПФ Банка России. Проверка по ИНН, ОГРН, номеру лицензии и домену сайта.</p>
+      <ul class="tags"><li>реестр</li><li>НПФ</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="specdepositaries-registry" data-category="cbr" data-searchable="спецдеп реестр лицензий специализированных депозитариев справочный снимок официального реестра лицензий специализированных депозитариев банка россии. контроль пиф и нпф. реестр спецдепозитарии цб рф открытые данные" title="Перейти к справочнику Реестр лицензий специализированных депозитариев">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Спецдеп</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/specdepositaries-registry/">Реестр лицензий специализированных депозитариев</a></h3>
+      <p class="desc">Справочный снимок официального реестра лицензий специализированных депозитариев Банка России. Контроль ПИФ и НПФ.</p>
+      <ul class="tags"><li>реестр</li><li>спецдепозитарии</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="uk-licenses-registry" data-category="cbr" data-searchable="ук реестр лицензий управляющих компаний справочный снимок официального реестра лицензий управляющих компаний банка россии. проверка по названию, инн, огрн и домену сайта. реестр ук цб рф открытые данные" title="Перейти к справочнику Реестр лицензий управляющих компаний">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">УК</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/uk-licenses-registry/">Реестр лицензий управляющих компаний</a></h3>
+      <p class="desc">Справочный снимок официального реестра лицензий управляющих компаний Банка России. Проверка по названию, ИНН, ОГРН и домену сайта.</p>
+      <ul class="tags"><li>реестр</li><li>УК</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="invest-advisers-registry" data-category="cbr" data-searchable="инвестсоветники единый реестр инвестиционных советников справочный снимок официального реестра инвестиционных советников банка россии. проверка по названию, инн и домену сайта. реестр инвестиции цб рф открытые данные" title="Перейти к справочнику Единый реестр инвестиционных советников">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Инвестсоветники</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/invest-advisers-registry/">Единый реестр инвестиционных советников</a></h3>
+      <p class="desc">Справочный снимок официального реестра инвестиционных советников Банка России. Проверка по названию, ИНН и домену сайта.</p>
+      <ul class="tags"><li>реестр</li><li>инвестиции</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="lombard-registry" data-category="cbr" data-searchable="ломб государственный реестр ломбардов справочный снимок официального реестра ломбардов банка россии. проверка перед сдачей имущества. реестр ломбарды цб рф открытые данные" title="Перейти к справочнику Государственный реестр ломбардов">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ЛОМБ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/lombard-registry/">Государственный реестр ломбардов</a></h3>
+      <p class="desc">Справочный снимок официального реестра ломбардов Банка России. Проверка перед сдачей имущества.</p>
+      <ul class="tags"><li>реестр</li><li>ломбарды</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="mfo-registry" data-category="cbr" data-searchable="мфо государственный реестр микрофинансовых организаций справочный снимок официального реестра микрофинансовых и микрокредитных компаний банка россии. реестр мфо цб рф открытые данные" title="Перейти к справочнику Государственный реестр микрофинансовых организаций">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">МФО</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/mfo-registry/">Государственный реестр микрофинансовых организаций</a></h3>
+      <p class="desc">Справочный снимок официального реестра микрофинансовых и микрокредитных компаний Банка России.</p>
+      <ul class="tags"><li>реестр</li><li>МФО</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="ssd-registry" data-category="cbr" data-searchable="ссд реестр субъектов страхового дела справочный снимок официального реестра страховщиков, перестраховщиков и их лицензий. реестр страхование цб рф открытые данные" title="Перейти к справочнику Реестр субъектов страхового дела">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ССД</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/ssd-registry/">Реестр субъектов страхового дела</a></h3>
+      <p class="desc">Справочный снимок официального реестра страховщиков, перестраховщиков и их лицензий.</p>
+      <ul class="tags"><li>реестр</li><li>страхование</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="pif-registry" data-category="cbr" data-searchable="пиф реестр паевых инвестиционных фондов (пиф) справочный снимок официального реестра паевых инвестиционных фондов банка россии. реестр пиф цб рф открытые данные" title="Перейти к справочнику Реестр паевых инвестиционных фондов (ПИФ)">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ПИФ</span>
+        <span class="badge badge--cbr">Банк России</span>
+      </div>
+      <h3><a href="https://prog815.github.io/pif-registry/">Реестр паевых инвестиционных фондов (ПИФ)</a></h3>
+      <p class="desc">Справочный снимок официального реестра паевых инвестиционных фондов Банка России.</p>
+      <ul class="tags"><li>реестр</li><li>ПИФ</li><li>ЦБ РФ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="ori" data-category="opendata" data-searchable="ори реестр организаторов распространения информации в сети «интернет» официальный реестр юридических лиц и иностранных организаций, зарегистрированных роскомнадзором в качестве ори. реестр роскомнадзор интернет открытые данные" title="Перейти к справочнику Реестр организаторов распространения информации в сети «Интернет»">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОРИ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/ori/">Реестр организаторов распространения информации в сети «Интернет»</a></h3>
+      <p class="desc">Официальный реестр юридических лиц и иностранных организаций, зарегистрированных Роскомнадзором в качестве ОРИ.</p>
+      <ul class="tags"><li>реестр</li><li>Роскомнадзор</li><li>интернет</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="customs-representatives" data-category="opendata" data-searchable="таможня реестр таможенных представителей сведения о юридических лицах, включённых в реестр таможенных представителей (фтс россии). реестр таможня фтс открытые данные" title="Перейти к справочнику Реестр таможенных представителей">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Таможня</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/customs-representatives/">Реестр таможенных представителей</a></h3>
+      <p class="desc">Сведения о юридических лицах, включённых в реестр таможенных представителей (ФТС России).</p>
+      <ul class="tags"><li>реестр</li><li>таможня</li><li>ФТС</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="trois" data-category="opendata" data-searchable="троис таможенный реестр объектов интеллектуальной собственности официальный реестр объектов интеллектуальной собственности, ведомый фтс россии. реестр таможня интеллектуальная собственность фтс открытые данные" title="Перейти к справочнику Таможенный реестр объектов интеллектуальной собственности">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ТРОИС</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/trois/">Таможенный реестр объектов интеллектуальной собственности</a></h3>
+      <p class="desc">Официальный реестр объектов интеллектуальной собственности, ведомый ФТС России.</p>
+      <ul class="tags"><li>реестр</li><li>таможня</li><li>интеллектуальная собственность</li><li>ФТС</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="svh" data-category="opendata" data-searchable="свх реестр владельцев складов временного хранения официальный реестр владельцев складов временного хранения (свх), ведомый фтс россии. реестр таможня фтс открытые данные" title="Перейти к справочнику Реестр владельцев складов временного хранения">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">СВХ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/svh/">Реестр владельцев складов временного хранения</a></h3>
+      <p class="desc">Официальный реестр владельцев складов временного хранения (СВХ), ведомый ФТС России.</p>
+      <ul class="tags"><li>реестр</li><li>таможня</li><li>ФТС</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="notaries" data-category="opendata" data-searchable="нотариусы сведения, содержащиеся в реестре нотариусов и лиц, сдавших квалификационный экзамен официальный реестр нотариусов и лиц, сдавших квалификационный экзамен, ведомый минюстом россии. реестр нотариусы минюст открытые данные" title="Перейти к справочнику Сведения, содержащиеся в реестре нотариусов и лиц, сдавших квалификационный экзамен">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Нотариусы</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/notaries/">Сведения, содержащиеся в реестре нотариусов и лиц, сдавших квалификационный экзамен</a></h3>
+      <p class="desc">Официальный реестр нотариусов и лиц, сдавших квалификационный экзамен, ведомый Минюстом России.</p>
+      <ul class="tags"><li>реестр</li><li>нотариусы</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="weapons-licenses" data-category="opendata" data-searchable="оружие организации, имеющие лицензии на осуществление деятельности по хранению и торговле гражданским и служебным оружием, патронами официальный реестр лицензий на хранение и торговлю оружием и патронами, выданных росгвардией. реестр лицензии оружие росгвардия открытые данные" title="Перейти к справочнику Организации, имеющие лицензии на осуществление деятельности по хранению и торговле гражданским и служебным оружием, патронами">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Оружие</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/weapons-licenses/">Организации, имеющие лицензии на осуществление деятельности по хранению и торговле гражданским и служебным оружием, патронами</a></h3>
+      <p class="desc">Официальный реестр лицензий на хранение и торговлю оружием и патронами, выданных Росгвардией.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>оружие</li><li>Росгвардия</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="alcohol-suspensions" data-category="opendata" data-searchable="алкоголь организации с приостановленными лицензиями (алкоголь) официальный список организаций, в отношении которых росалкогольтабакконтролем приняты решения о приостановлении действия лицензий. реестр лицензии алкоголь росалкогольтабакконтроль открытые данные" title="Перейти к справочнику Организации с приостановленными лицензиями (алкоголь)">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Алкоголь</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/alcohol-suspensions/">Организации с приостановленными лицензиями (алкоголь)</a></h3>
+      <p class="desc">Официальный список организаций, в отношении которых Росалкогольтабакконтролем приняты решения о приостановлении действия лицензий.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>алкоголь</li><li>Росалкогольтабакконтроль</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="private-security" data-category="opendata" data-searchable="охрана организации, имеющие лицензию на осуществление частной охранной деятельности официальный реестр лицензий на частную охранную деятельность, выданных росгвардией. реестр лицензии росгвардия открытые данные" title="Перейти к справочнику Организации, имеющие лицензию на осуществление частной охранной деятельности">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Охрана</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/private-security/">Организации, имеющие лицензию на осуществление частной охранной деятельности</a></h3>
+      <p class="desc">Официальный реестр лицензий на частную охранную деятельность, выданных Росгвардией.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>Росгвардия</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="private-detectives" data-category="opendata" data-searchable="детективы организации, имеющие лицензию на осуществление частной детективной (сыскной) деятельности официальный реестр лицензий на частную детективную (сыскную) деятельность, выданных росгвардией. реестр лицензии росгвардия открытые данные" title="Перейти к справочнику Организации, имеющие лицензию на осуществление частной детективной (сыскной) деятельности">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Детективы</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/private-detectives/">Организации, имеющие лицензию на осуществление частной детективной (сыскной) деятельности</a></h3>
+      <p class="desc">Официальный реестр лицензий на частную детективную (сыскную) деятельность, выданных Росгвардией.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>Росгвардия</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="res-vchu" data-category="opendata" data-searchable="рэс и вчу реестр рэс и вчу, разрешённых для ввоза на территорию рф сведения о радиоэлектронных средствах и высокочастотных устройствах, разрешённых для ввоза в российскую федерацию (роскомнадзор). реестр рэс ввоз роскомнадзор открытые данные" title="Перейти к справочнику Реестр РЭС и ВЧУ, разрешённых для ввоза на территорию РФ">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">РЭС и ВЧУ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/res-vchu/">Реестр РЭС и ВЧУ, разрешённых для ввоза на территорию РФ</a></h3>
+      <p class="desc">Сведения о радиоэлектронных средствах и высокочастотных устройствах, разрешённых для ввоза в Российскую Федерацию (Роскомнадзор).</p>
+      <ul class="tags"><li>реестр</li><li>РЭС</li><li>ввоз</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="foreign-periodicals" data-category="opendata" data-searchable="зарубежные сми реестр разрешений на распространение зарубежных периодических изданий официальный реестр разрешений на распространение зарубежных печатных изданий на территории рф (роскомнадзор). реестр сми роскомнадзор открытые данные" title="Перейти к справочнику Реестр разрешений на распространение зарубежных периодических изданий">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Зарубежные СМИ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/foreign-periodicals/">Реестр разрешений на распространение зарубежных периодических изданий</a></h3>
+      <p class="desc">Официальный реестр разрешений на распространение зарубежных печатных изданий на территории РФ (Роскомнадзор).</p>
+      <ul class="tags"><li>реестр</li><li>СМИ</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="svyaz-licenses" data-category="opendata" data-searchable="связь (инфо) информация о предоставлении лицензий в сфере связи история процедур по лицензиям связи: предоставление, продление, переоформление, приостановка, прекращение (роскомнадзор). реестр лицензии связь роскомнадзор открытые данные" title="Перейти к справочнику Информация о предоставлении лицензий в сфере связи">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Связь (Инфо)</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/svyaz-licenses/">Информация о предоставлении лицензий в сфере связи</a></h3>
+      <p class="desc">История процедур по лицензиям связи: предоставление, продление, переоформление, приостановка, прекращение (Роскомнадзор).</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>связь</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="licenses-comm" data-category="opendata" data-searchable="лицензии связи реестр лицензий в области связи официальный реестр лицензий, выданных роскомнадзором операторам связи. реестр лицензии роскомнадзор открытые данные" title="Перейти к справочнику Реестр лицензий в области связи">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Лицензии связи</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/licenses-comm/">Реестр лицензий в области связи</a></h3>
+      <p class="desc">Официальный реестр лицензий, выданных Роскомнадзором операторам связи.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>Роскомнадзор</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="foreign-advocates" data-category="opendata" data-searchable="иностр. адвокаты реестр адвокатов иностранных государств официальный перечень иностранных адвокатов, осуществляющих деятельность на территории рф. реестр адвокаты минюст открытые данные" title="Перейти к справочнику Реестр адвокатов иностранных государств">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Иностр. адвокаты</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/foreign-advocates/">Реестр адвокатов иностранных государств</a></h3>
+      <p class="desc">Официальный перечень иностранных адвокатов, осуществляющих деятельность на территории РФ.</p>
+      <ul class="tags"><li>реестр</li><li>адвокаты</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="foreign-ngo-branches" data-category="opendata" data-searchable="иностр. нко реестр филиалов и представительств иностранных нко официальный перечень филиалов и представительств иностранных некоммерческих организаций. реестр нко минюст открытые данные" title="Перейти к справочнику Реестр филиалов и представительств иностранных НКО">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Иностр. НКО</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/foreign-ngo-branches/">Реестр филиалов и представительств иностранных НКО</a></h3>
+      <p class="desc">Официальный перечень филиалов и представительств иностранных некоммерческих организаций.</p>
+      <ul class="tags"><li>реестр</li><li>НКО</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="expert-technicians" data-category="opendata" data-searchable="эксперты государственный реестр экспертов-техников официальный перечень специалистов с правом проведения независимой технической экспертизы. реестр эксперты минюст открытые данные" title="Перейти к справочнику Государственный реестр экспертов-техников">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Эксперты</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/expert-technicians/">Государственный реестр экспертов-техников</a></h3>
+      <p class="desc">Официальный перечень специалистов с правом проведения независимой технической экспертизы.</p>
+      <ul class="tags"><li>реестр</li><li>эксперты</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="political-parties" data-category="opendata" data-searchable="партии список зарегистрированных политических партий официальный перечень партий, зарегистрированных минюстом россии. реестр партии минюст открытые данные" title="Перейти к справочнику Список зарегистрированных политических партий">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Партии</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/political-parties/">Список зарегистрированных политических партий</a></h3>
+      <p class="desc">Официальный перечень партий, зарегистрированных Минюстом России.</p>
+      <ul class="tags"><li>реестр</li><li>партии</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="sro-registry" data-category="opendata" data-searchable="сро сведения из реестра саморегулируемых организаций официальный реестр саморегулируемых организаций (сро) ростехнадзора. реестр сро ростехнадзор открытые данные" title="Перейти к справочнику Сведения из Реестра саморегулируемых организаций">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">СРО</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/sro-registry/">Сведения из Реестра саморегулируемых организаций</a></h3>
+      <p class="desc">Официальный реестр саморегулируемых организаций (СРО) Ростехнадзора.</p>
+      <ul class="tags"><li>реестр</li><li>СРО</li><li>Ростехнадзор</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="fstec-szi" data-category="opendata" data-searchable="фстэк сзи государственный реестр сертифицированных средств защиты информации официальный реестр сертифицированных средств защиты информации (сзи), прошедших сертификацию в системе фстэк россии. реестр сертификация фстэк иб открытые данные" title="Перейти к справочнику Государственный реестр сертифицированных средств защиты информации">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ФСТЭК СЗИ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/fstec-szi/">Государственный реестр сертифицированных средств защиты информации</a></h3>
+      <p class="desc">Официальный реестр сертифицированных средств защиты информации (СЗИ), прошедших сертификацию в системе ФСТЭК России.</p>
+      <ul class="tags"><li>реестр</li><li>сертификация</li><li>ФСТЭК</li><li>ИБ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="fstec-szki" data-category="opendata" data-searchable="фстэк сзки реестр лицензий на деятельность по разработке и производству средств защиты конфиденциальной информации официальный реестр лицензий фстэк россии на разработку и производство сзки. реестр лицензии фстэк иб открытые данные" title="Перейти к справочнику Реестр лицензий на деятельность по разработке и производству средств защиты конфиденциальной информации">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ФСТЭК СЗКИ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/fstec-szki/">Реестр лицензий на деятельность по разработке и производству средств защиты конфиденциальной информации</a></h3>
+      <p class="desc">Официальный реестр лицензий ФСТЭК России на разработку и производство СЗКИ.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>ФСТЭК</li><li>ИБ</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="fstec-licenses" data-category="opendata" data-searchable="фстэк реестр лицензий фстэк россии (тзки) официальный реестр организаций, имеющих лицензию на деятельность по технической защите конфиденциальной информации. реестр лицензии фстэк открытые данные" title="Перейти к справочнику Реестр лицензий ФСТЭК России (ТЗКИ)">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ФСТЭК</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/fstec-licenses/">Реестр лицензий ФСТЭК России (ТЗКИ)</a></h3>
+      <p class="desc">Официальный реестр организаций, имеющих лицензию на деятельность по технической защите конфиденциальной информации.</p>
+      <ul class="tags"><li>реестр</li><li>лицензии</li><li>ФСТЭК</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="nko-opo" data-category="opendata" data-searchable="нко-опу реестр нко — исполнителей общественно полезных услуг официальный реестр некоммерческих организаций, имеющих право оказывать общественно полезные услуги. реестр нко минюст открытые данные" title="Перейти к справочнику Реестр НКО — исполнителей общественно полезных услуг">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">НКО-ОПУ</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/nko-opo/">Реестр НКО — исполнителей общественно полезных услуг</a></h3>
+      <p class="desc">Официальный реестр некоммерческих организаций, имеющих право оказывать общественно полезные услуги.</p>
+      <ul class="tags"><li>реестр</li><li>НКО</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="advocates-registry" data-category="opendata" data-searchable="адвокаты сведения из реестра адвокатов субъектов рф официальный реестр адвокатов: фио, реестровый номер, статус, адвокатская палата. реестр адвокаты минюст открытые данные" title="Перейти к справочнику Сведения из реестра адвокатов субъектов РФ">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Адвокаты</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/advocates-registry/">Сведения из реестра адвокатов субъектов РФ</a></h3>
+      <p class="desc">Официальный реестр адвокатов: ФИО, реестровый номер, статус, адвокатская палата.</p>
+      <ul class="tags"><li>реестр</li><li>адвокаты</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="mid-territorial-organs" data-category="opendata" data-searchable="мид территориальные органы мид россии перечень представительств министерства иностранных дел в субъектах рф. реестр органы власти мид открытые данные" title="Перейти к справочнику Территориальные органы МИД России">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">МИД</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/mid-territorial-organs/">Территориальные органы МИД России</a></h3>
+      <p class="desc">Перечень представительств Министерства иностранных дел в субъектах РФ.</p>
+      <ul class="tags"><li>реестр</li><li>органы власти</li><li>МИД</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="rostekhnadzor-territorial-organs" data-category="opendata" data-searchable="ростехнадзор территориальные органы ростехнадзора перечень территориальных органов с контактными данными и адресами. реестр органы власти надзор открытые данные" title="Перейти к справочнику Территориальные органы Ростехнадзора">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Ростехнадзор</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/rostekhnadzor-territorial-organs/">Территориальные органы Ростехнадзора</a></h3>
+      <p class="desc">Перечень территориальных органов с контактными данными и адресами.</p>
+      <ul class="tags"><li>реестр</li><li>органы власти</li><li>надзор</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="tor-residents" data-category="opendata" data-searchable="тор реестр резидентов тор оренбургской области сведения об организациях — резидентах территорий опережающего развития. реестр тор бизнес открытые данные" title="Перейти к справочнику Реестр резидентов ТОР Оренбургской области">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ТОР</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/tor-residents/">Реестр резидентов ТОР Оренбургской области</a></h3>
+      <p class="desc">Сведения об организациях — резидентах территорий опережающего развития.</p>
+      <ul class="tags"><li>реестр</li><li>ТОР</li><li>бизнес</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="extremist-materials" data-category="opendata" data-searchable="минюст федеральный список экстремистских материалов официальный реестр материалов, признанных экстремистскими. реестр безопасность минюст открытые данные" title="Перейти к справочнику Федеральный список экстремистских материалов">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Минюст</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/extremist-materials/">Федеральный список экстремистских материалов</a></h3>
+      <p class="desc">Официальный реестр материалов, признанных экстремистскими.</p>
+      <ul class="tags"><li>реестр</li><li>безопасность</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="minjust-unwanted" data-category="opendata" data-searchable="минюст перечень нежелательных организаций актуальный реестр организаций, признанных нежелательными. реестр нко минюст открытые данные" title="Перейти к справочнику Перечень нежелательных организаций">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">Минюст</span>
+        <span class="badge badge--opendata">Открытые данные</span>
+      </div>
+      <h3><a href="https://prog815.github.io/minjust-unwanted/">Перечень нежелательных организаций</a></h3>
+      <p class="desc">Актуальный реестр организаций, признанных нежелательными.</p>
+      <ul class="tags"><li>реестр</li><li>НКО</li><li>Минюст</li><li>открытые данные</li></ul>
+    </article>
+
+    <article class="card" id="oksm" data-category="classifiers" data-searchable="оксм страны мира коды и наименования стран мира. страны география" title="Перейти к справочнику Страны мира">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКСМ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/oksm/">Страны мира</a></h3>
+      <p class="desc">Коды и наименования стран мира.</p>
+      <ul class="tags"><li>страны</li><li>география</li></ul>
+    </article>
+
+    <article class="card" id="okv" data-category="classifiers" data-searchable="окв валюты коды валют и их наименования по общероссийскому классификатору. валюты финансы" title="Перейти к справочнику Валюты">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКВ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okv/">Валюты</a></h3>
+      <p class="desc">Коды валют и их наименования по общероссийскому классификатору.</p>
+      <ul class="tags"><li>валюты</li><li>финансы</li></ul>
+    </article>
+
+    <article class="card" id="okso" data-category="classifiers" data-searchable="оксо специальности по образованию коды специальностей и направлений подготовки. образование вузы" title="Перейти к справочнику Специальности по образованию">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКСО</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okso/">Специальности по образованию</a></h3>
+      <p class="desc">Коды специальностей и направлений подготовки.</p>
+      <ul class="tags"><li>образование</li><li>вузы</li></ul>
+    </article>
+
+    <article class="card" id="okz" data-category="classifiers" data-searchable="окз занятия классификатор профессий и занятий для рынка труда. профессии труд hr" title="Перейти к справочнику Занятия">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКЗ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okz/">Занятия</a></h3>
+      <p class="desc">Классификатор профессий и занятий для рынка труда.</p>
+      <ul class="tags"><li>профессии</li><li>труд</li><li>HR</li></ul>
+    </article>
+
+    <article class="card" id="okof" data-category="classifiers" data-searchable="окоф основные фонды классификатор основных средств и нематериальных активов. учёт активы бухгалтерия" title="Перейти к справочнику Основные фонды">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКОФ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okof/">Основные фонды</a></h3>
+      <p class="desc">Классификатор основных средств и нематериальных активов.</p>
+      <ul class="tags"><li>учёт</li><li>активы</li><li>бухгалтерия</li></ul>
+    </article>
+
+    <article class="card" id="okato" data-category="classifiers" data-searchable="окато объекты административно-территориального деления коды регионов, районов и населённых пунктов. регионы география" title="Перейти к справочнику Объекты административно-территориального деления">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКАТО</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okato/">Объекты административно-территориального деления</a></h3>
+      <p class="desc">Коды регионов, районов и населённых пунктов.</p>
+      <ul class="tags"><li>регионы</li><li>география</li></ul>
+    </article>
+
+    <article class="card" id="oktmo" data-category="classifiers" data-searchable="октмо территории муниципальных образований муниципальные образования: города, районы, поселения. муниципалитеты география" title="Перейти к справочнику Территории муниципальных образований">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКТМО</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/oktmo/">Территории муниципальных образований</a></h3>
+      <p class="desc">Муниципальные образования: города, районы, поселения.</p>
+      <ul class="tags"><li>муниципалитеты</li><li>география</li></ul>
+    </article>
+
+    <article class="card" id="okogu" data-category="classifiers" data-searchable="окогу органы государственной власти и управления классификатор органов власти для отчётности и документов. власть управление" title="Перейти к справочнику Органы государственной власти и управления">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКОГУ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okogu/">Органы государственной власти и управления</a></h3>
+      <p class="desc">Классификатор органов власти для отчётности и документов.</p>
+      <ul class="tags"><li>власть</li><li>управление</li></ul>
+    </article>
+
+    <article class="card" id="okfs" data-category="classifiers" data-searchable="окфс формы собственности государственная, муниципальная, частная и иные формы собственности. собственность юрлица" title="Перейти к справочнику Формы собственности">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКФС</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okfs/">Формы собственности</a></h3>
+      <p class="desc">Государственная, муниципальная, частная и иные формы собственности.</p>
+      <ul class="tags"><li>собственность</li><li>юрлица</li></ul>
+    </article>
+
+    <article class="card" id="okopf" data-category="classifiers" data-searchable="окопф организационно-правовые формы ооо, ао, пао, нко и другие формы юридических лиц. юрлица бизнес" title="Перейти к справочнику Организационно-правовые формы">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКОПФ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okopf/">Организационно-правовые формы</a></h3>
+      <p class="desc">ООО, АО, ПАО, НКО и другие формы юридических лиц.</p>
+      <ul class="tags"><li>юрлица</li><li>бизнес</li></ul>
+    </article>
+
+    <article class="card" id="okved2" data-category="classifiers" data-searchable="оквэд2 виды экономической деятельности коды видов деятельности для регистрации бизнеса и отчётности. бизнес статистика коды" title="Перейти к справочнику Виды экономической деятельности">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКВЭД2</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okved2/">Виды экономической деятельности</a></h3>
+      <p class="desc">Коды видов деятельности для регистрации бизнеса и отчётности.</p>
+      <ul class="tags"><li>бизнес</li><li>статистика</li><li>коды</li></ul>
+    </article>
+
+    <article class="card" id="okei" data-category="classifiers" data-searchable="океи единицы измерения общероссийский классификатор единиц измерения и их кодов. единицы измерения" title="Перейти к справочнику Единицы измерения">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКЕИ</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okei/">Единицы измерения</a></h3>
+      <p class="desc">Общероссийский классификатор единиц измерения и их кодов.</p>
+      <ul class="tags"><li>единицы</li><li>измерения</li></ul>
+    </article>
+
+    <article class="card" id="pp1875" data-category="classifiers" data-searchable="пп 1875 национальный режим в закупках ограничения и запреты на иностранные товары по кодам окпд2. закупки нацрежим 44-фз" title="Перейти к справочнику Национальный режим в закупках">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ПП 1875</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okpd2-pp1875/">Национальный режим в закупках</a></h3>
+      <p class="desc">Ограничения и запреты на иностранные товары по кодам ОКПД2.</p>
+      <ul class="tags"><li>закупки</li><li>нацрежим</li><li>44-ФЗ</li></ul>
+    </article>
+
+    <article class="card" id="okpd2" data-category="classifiers" data-searchable="окпд2 продукция по видам экономической деятельности иерархический классификатор товаров, работ и услуг для закупок и статистики. товары закупки экономика" title="Перейти к справочнику Продукция по видам экономической деятельности">
+      <div class="card__top">
+        <span class="code" title="Нажмите, чтобы скопировать">ОКПД2</span>
+        <span class="badge ">Классификатор</span>
+      </div>
+      <h3><a href="https://prog815.github.io/okpd2/">Продукция по видам экономической деятельности</a></h3>
+      <p class="desc">Иерархический классификатор товаров, работ и услуг для закупок и статистики.</p>
+      <ul class="tags"><li>товары</li><li>закупки</li><li>экономика</li></ul>
+    </article>
+  </div>
+
+  <div class="load-more-wrap">
+    <button class="btn btn--primary" id="load-more-btn">Показать ещё 20</button>
+  </div>
+
+  <div class="no-result" id="no-result">
+    Справочники по вашему запросу не найдены. Попробуйте изменить поисковый запрос или сбросить фильтры.
+  </div>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <ul class="footer__row">
-      <li><a href="#content">Все разделы</a></li>
-      <li><a href="https://github.com/prog815/prog815.github.io#readme" target="_blank" rel="noopener">Описание проекта</a></li>
-      <li><a href="#top">Наверх ↑</a></li>
-    </ul>
     <ul class="footer__row footer__contacts">
-      <li class="footer__label">Связаться:</li>
-      <li><a href="https://m.vk.ru/alekseyenin" rel="me noopener" target="_blank">ВКонтакте</a></li>
-      <li><a href="https://t.me/AlekseyEnin" rel="me noopener" target="_blank">Telegram</a></li>
-      <li><a href="https://max.ru/channel_prog815" rel="me noopener" target="_blank">MAX</a></li>
-      <li><a href="https://www.linkedin.com/in/eavprog/" rel="me noopener" target="_blank">LinkedIn</a></li>
-      <li><a href="https://x.com/EninAleksey" rel="me noopener" target="_blank">X</a></li>
+      <li><a href="https://m.vk.ru/alekseyenin" rel="me noopener" target="_blank" title="ВКонтакте">ВКонтакте</a></li>
+      <li><a href="https://t.me/AlekseyEnin" rel="me noopener" target="_blank" title="Telegram">Telegram</a></li>
+      <li><a href="https://max.ru/channel_prog815" rel="me noopener" target="_blank" title="MAX">MAX</a></li>
+      <li><a href="https://www.linkedin.com/in/eavprog/" rel="me noopener" target="_blank" title="LinkedIn">LinkedIn</a></li>
+      <li><a href="https://x.com/EninAleksey" rel="me noopener" target="_blank" title="X (Twitter)">X</a></li
     </ul>
     <ul class="footer__row footer__meta">
       <li>© 2026 Экосистема «Классик»</li>
-      <li>v1.63</li>
-      <li>обновлено 20.12.2026</li>
+      <li>v2.1.0</li>
+      <li>Данные обновляются ежедневно</li>
     </ul>
   </div>
 </footer>
 
-<!-- Трекинг кликов по карточкам (Метрика: цели hub_click_*, GA4: catalog_click) -->
+<div class="scroll-btns" id="scroll-btns">
+  <button class="scroll-btn" id="scroll-up" title="Наверх">↑</button>
+  <button class="scroll-btn" id="scroll-down" title="Вниз">↓</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Трекинг кликов -->
 <script>
 (function () {
-  function slug(s) {
-    return String(s).toLowerCase()
-      .replace(/ё/g, "е")
-      .replace(/[^a-zа-я0-9]+/g, "_")
-      .replace(/^_+|_+$/g, "");
-  }
+  function slug(s) { return String(s).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
   document.querySelectorAll(".card a[href]").forEach(function (a) {
     a.addEventListener("click", function () {
-      var card = a.closest(".card");
-      if (!card) return;
+      var card = a.closest(".card"); if (!card) return;
       var codeEl = card.querySelector(".code");
       var code = codeEl ? codeEl.textContent.trim() : "";
       var goal = "hub_click_" + slug(code);
-      try { if (window.ym && typeof window.ym === "function") window.ym(105817342, "reachGoal", goal); } catch (e) {}
-      try { if (window.gtag) window.gtag("event", "catalog_click", { catalog: code, link_url: a.href, link_text: a.textContent.trim() }); } catch (e) {}
+      try { if (window.ym) window.ym(105817342, "reachGoal", goal); } catch (e) {}
+      try { if (window.gtag) window.gtag("event", "catalog_click", { catalog: code, link_url: a.href }); } catch (e) {}
     });
   });
 })();
 </script>
 
-<!-- Scroll-spy для sectionnav: подсветка активного раздела при скролле -->
+<!-- Логика Хаба: Фильтрация, Пагинация, Скролл, Закладки -->
 <script>
-(function () {
-  var nav = document.querySelector('.sectionnav');
-  if (!nav) return;
-  var links = Array.prototype.slice.call(nav.querySelectorAll('.sectionnav__link'));
-  if (!links.length) return;
+(function() {
+  const searchInput = document.getElementById('hub-search');
+  const filterSelect = document.getElementById('hub-filter');
+  const resetBtn = document.getElementById('reset-all');
+  const resultsList = document.getElementById('results-list');
+  const resultsCount = document.getElementById('results-count');
+  const noResult = document.getElementById('no-result');
+  const loadMoreBtn = document.getElementById('load-more-btn');
+  const scrollBtns = document.getElementById('scroll-btns');
+  const toast = document.getElementById('toast');
 
-  var sections = links.map(function (l) {
-    var id = (l.getAttribute('href') || '').slice(1);
-    return id ? document.getElementById(id) : null;
-  }).filter(Boolean);
-  if (!sections.length) return;
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const PAGE_SIZE = 20;
+  let currentPage = 1;
+  let visibleCards = [];
 
-  var rafId = 0;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
 
-  function setActive(id) {
-    links.forEach(function (l) {
-      var on = l.getAttribute('href') === '#' + id;
-      l.classList.toggle('is-active', on);
-      if (on) l.setAttribute('aria-current', 'location');
-      else l.removeAttribute('aria-current');
+  function filterAndPaginate(resetPage = true) {
+    const query = searchInput.value.toLowerCase().trim();
+    const category = filterSelect.value;
+
+    visibleCards = cards.filter(card => {
+      const cardCategory = card.getAttribute('data-category');
+      const searchable = card.getAttribute('data-searchable') || '';
+      const matchesCategory = category === 'all' || cardCategory === category;
+      const matchesSearch = !query || searchable.includes(query);
+      return matchesCategory && matchesSearch;
     });
 
-    var ul = nav.querySelector('ul');
-    if (!ul || ul.scrollWidth <= ul.clientWidth) return;
-    var active = ul.querySelector('.sectionnav__link.is-active');
-    if (!active) return;
-    var r = active.getBoundingClientRect();
-    var ur = ul.getBoundingClientRect();
-    if (r.left < ur.left || r.right > ur.right) {
-      active.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-    }
+    // Скрываем все
+    cards.forEach(c => c.setAttribute('hidden', ''));
+    
+    // Показываем текущую страницу
+    const showCount = resetPage ? PAGE_SIZE : (currentPage * PAGE_SIZE);
+    visibleCards.slice(0, showCount).forEach(c => c.removeAttribute('hidden'));
+
+    // Обновляем UI
+    resultsCount.textContent = visibleCards.length;
+    noResult.classList.toggle('visible', visibleCards.length === 0);
+    loadMoreBtn.parentElement.style.display = (visibleCards.length > showCount) ? 'block' : 'none';
+    
+    // Кнопка сброса
+    const isDirty = query !== '' || category !== 'all';
+    resetBtn.classList.toggle('visible', isDirty);
+
+    if (resetPage) currentPage = 1;
   }
 
-  function update() {
-    rafId = 0;
-    var navH = nav.offsetHeight || 56;
-    var trigger = navH + 40;
-    var current = sections[0];
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= trigger) {
-        current = sections[i];
-      }
-    }
-    setActive(current.id);
-  }
-
-  function schedule() {
-    if (rafId) return;
-    rafId = requestAnimationFrame(update);
-  }
-
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  window.addEventListener('hashchange', schedule);
-
-  links.forEach(function (l) {
-    l.addEventListener('click', function () {
-      var id = (l.getAttribute('href') || '').slice(1);
-      if (id) setActive(id);
-    });
+  searchInput.addEventListener('input', () => filterAndPaginate(true));
+  filterSelect.addEventListener('change', () => filterAndPaginate(true));
+  
+  resetBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    filterSelect.value = 'all';
+    filterAndPaginate(true);
+    searchInput.focus();
   });
 
-  update();
+  loadMoreBtn.addEventListener('click', () => {
+    currentPage++;
+    filterAndPaginate(false);
+  });
+
+  // Закладки
+  document.getElementById('bookmark-btn').addEventListener('click', () => {
+    const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    showToast(`Добавьте в закладки: ${isMac ? '⌘ + D' : 'Ctrl + D'}`);
+    try { if (window.ym) window.ym(105817342, "reachGoal", "hub_bookmark"); } catch(e){}
+  });
+
+  // Копирование кода
+  document.querySelectorAll('.code').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        showToast('Код скопирован в буфер обмена');
+        try { if (window.ym) window.ym(105817342, "reachGoal", "hub_copy_code"); } catch(e){}
+      });
+    });
+    el.title = "Нажмите, чтобы скопировать код";
+  });
+
+  // Скролл-кнопки
+  function checkScroll() {
+    const scrollY = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBtns.classList.toggle('visible', scrollY > 300 || scrollY < maxScroll - 300);
+  }
+  window.addEventListener('scroll', checkScroll, { passive: true });
+  window.addEventListener('resize', checkScroll);
+  
+  document.getElementById('scroll-up').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('scroll-down').addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }));
+
+  // Инициализация
+  filterAndPaginate(true);
+  checkScroll();
 })();
 </script>
 
