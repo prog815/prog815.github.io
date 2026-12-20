@@ -1,0 +1,36 @@
+name: Regenerate Hub
+
+on:
+  workflow_dispatch: # Запуск только вручную по кнопке
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run generator script
+        run: python .github/scripts/generate_hub.py
+
+      - name: Commit and push if changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          
+          if git diff --quiet index.html; then
+            echo "No changes to index.html"
+          else
+            git add index.html
+            git commit -m "chore: regenerate hub from catalog.json"
+            git push
+            echo "✅ index.html updated and pushed"
+          fi
