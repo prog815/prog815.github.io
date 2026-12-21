@@ -1,6 +1,7 @@
 import json
 import re
 import html
+import os
 from datetime import datetime, timezone
 
 
@@ -30,6 +31,9 @@ PALETTE = [
 ]
 KNOWN_INDEX = {'classifiers': 0, 'opendata': 1, 'cbr': 2, 'ecb': 3}
 
+SITEMAP_PATH = 'sitemap.xml'
+HUB_URL = 'https://prog815.github.io/'
+
 
 def cat_key(raw):
     """Безопасный ключ раздела из значения category: только a-z0-9-."""
@@ -44,6 +48,56 @@ def plural(n, one, few, many):
     if 2 <= m10 <= 4 and (m100 < 12 or m100 > 14):
         return few
     return many
+
+
+def update_sitemap(lastmod_iso):
+    """
+    Обновляет <lastmod> во всех записях существующего sitemap.xml.
+    Состав URL НЕ меняется: новые адреса не добавляются, /data/ не появляется.
+    Если sitemap.xml отсутствует — создаёт минимальный с главной страницей.
+    """
+    if os.path.isfile(SITEMAP_PATH):
+        with open(SITEMAP_PATH, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        urls = re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', content)
+        data_urls = [u for u in urls if '/data/' in u]
+        if data_urls:
+            print(f"::warning::В sitemap.xml найдены URL из /data/ ({len(data_urls)}) — по контракту их там быть не должно: {data_urls[:5]}")
+
+        if '<lastmod>' in content:
+            new_content = re.sub(
+                r'<lastmod>[^<]*</lastmod>',
+                f'<lastmod>{lastmod_iso}</lastmod>',
+                content,
+            )
+        else:
+            new_content = re.sub(
+                r'(<loc>[^<]*</loc>)',
+                lambda m: m.group(1) + f'\n    <lastmod>{lastmod_iso}</lastmod>',
+                content,
+            )
+
+        with open(SITEMAP_PATH, 'w', encoding='utf-8') as f:
+            f.write(new_content)
+
+        n = len(urls)
+        print(f"🗺 sitemap.xml: lastmod → {lastmod_iso} ({n} {plural(n, 'запись', 'записи', 'записей')})")
+    else:
+        minimal = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            '  <url>\n'
+            f'    <loc>{HUB_URL}</loc>\n'
+            f'    <lastmod>{lastmod_iso}</lastmod>\n'
+            '    <changefreq>daily</changefreq>\n'
+            '    <priority>1.0</priority>\n'
+            '  </url>\n'
+            '</urlset>\n'
+        )
+        with open(SITEMAP_PATH, 'w', encoding='utf-8') as f:
+            f.write(minimal)
+        print(f"🗺 sitemap.xml создан (главная страница, lastmod {lastmod_iso})")
 
 
 def main():
@@ -153,7 +207,9 @@ def main():
     with open('template.html', 'r', encoding='utf-8') as f:
         html_content = f.read()
 
-    updated_date = datetime.now(timezone.utc).strftime('%d.%m.%Y')
+    now_utc = datetime.now(timezone.utc)
+    updated_date = now_utc.strftime('%d.%m.%Y')
+    sitemap_date = now_utc.strftime('%Y-%m-%d')
 
     replacements = {
         '{{COUNT_PHRASE}}': count_phrase,
@@ -176,6 +232,9 @@ def main():
     # 10. Записываем результирующий index.html
     with open('index.html', 'w', encoding='utf-8') as f:
         f.write(html_content)
+
+    # 11. Обновляем lastmod в sitemap.xml (состав URL не меняется)
+    update_sitemap(sitemap_date)
 
     sections_line = ', '.join(f"{s['label']}: {s['count']}" for s in sections)
     print(f"✅ Хаб успешно сгенерирован. Всего: {total_count} ({sections_line})")
