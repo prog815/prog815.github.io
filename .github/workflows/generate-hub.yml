@@ -1,4 +1,4 @@
-name: Regenerate Hub
+name: Обновить главную страницу хаба
 
 on:
   workflow_dispatch: # Запуск только вручную по кнопке
@@ -18,19 +18,21 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run generator script
+      - name: Собрать главную страницу и sitemap из catalog.json
         run: python .github/scripts/generate_hub.py
 
-      - name: Commit and push if changed
+      - name: Закоммитить и опубликовать изменения
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          if git diff --quiet index.html; then
-            echo "No changes to index.html"
+
+          git add index.html sitemap.xml
+
+          if git diff --cached --quiet; then
+            echo "No changes to index.html / sitemap.xml"
           else
-            git add index.html
-            git commit -m "chore: regenerate hub from catalog.json"
+            git commit -m "chore: regenerate hub page and sitemap from catalog.json"
+            git pull --rebase origin main
             git push
-            echo "✅ index.html updated and pushed"
+            echo "✅ index.html / sitemap.xml updated and pushed"
           fi
