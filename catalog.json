@@ -1,5 +1,16 @@
 [
   {
+    "slug": "ecb-psris-registry",
+    "code": "ECB PSRIs",
+    "title": "Платёжные организации ЕС",
+    "description": "Справочный список платёжных организаций ЕС (Payment Statistics Relevant Institutions — PSRIs) по данным Европейского центрального банка. Поиск по ID / RIAD-коду, LEI, названию, городу, адресу и услугам PSP. Банки, платёжные учреждения, эмитенты электронных денег, центральные банки и операторы платёжных систем. Данные обновляются раз в полгода.",
+    "category": "ecb",
+    "category_label": "Списки ЕЦБ",
+    "tags": ["ЕЦБ", "PSRI", "платёжные организации", "PSP", "электронные деньги", "платёжные системы"],
+    "date_added": "2026-12-26",
+    "url": "https://prog815.github.io/ecb-psris-registry/"
+  },
+  {
     "slug": "ecb-pfs-registry",
     "code": "ECB PFs",
     "title": "Пенсионные фонды ЕС",
